@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to My Projects</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #070b1b;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND THEME */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(circle at 15% 20%, #5425aa55, transparent 35%),
+        radial-gradient(circle at 85% 75%, #007cbd44, transparent 35%),
+        radial-gradient(circle at 50% 50%, #171d4a55, transparent 70%),
+        #070b1b;
+}
+
+/* ROTATING BACKGROUND RING */
+
+.rotating-ring {
+    position: fixed;
+    width: 430px;
+    height: 430px;
+    border: 1px solid #39dfff22;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    animation: backgroundRotate 35s linear infinite;
+}
+
+.rotating-ring::before,
+.rotating-ring::after {
+    content: "";
+    position: absolute;
+    inset: 35px;
+    border: 1px dashed #8b78ff33;
+    border-radius: 50%;
+}
+
+.rotating-ring::after {
+    inset: 85px;
+    border-style: solid;
+    border-color: #ff83da22;
+}
+
+@keyframes backgroundRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* SPARKLING PARTICLES */
+
+.particle {
+    position: fixed;
+    color: #8cecff;
+    text-shadow: 0 0 10px #00d9ff, 0 0 25px #00aaff;
+    pointer-events: none;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+.p1 { top: 15%; left: 15%; }
+.p2 { top: 65%; left: 80%; animation-delay: 2s; }
+.p3 { top: 40%; left: 50%; animation-delay: 1s; }
+.p4 { top: 85%; left: 25%; animation-delay: 3s; }
+.p5 { top: 15%; left: 75%; animation-delay: 2.5s; }
+.p6 { top: 75%; left: 45%; animation-delay: 1.5s; }
+.p7 { top: 35%; left: 90%; animation-delay: 2s; }
+.p8 { top: 90%; left: 65%; animation-delay: 1s; }
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: .1;
+        transform: scale(.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #080d20cc;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+    color: #69eaff;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #00cfff;
+}
+
+.year {
+    color: #ff83da;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 20px 100px;
+    transform: translateY(-25px);
+}
+
+/* SMALL TITLE */
+
+.small-title {
+    color: #69eaff;
+    letter-spacing: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 22px;
+    text-shadow: 0 0 12px #00cfff;
+    animation: rise 1s ease both;
+}
+
+/* MAIN TITLE */
+
+h1 {
+    font-size: clamp(45px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 1.12;
+    background: linear-gradient(
+        90deg,
+        #65eaff,
+        #a78bfa,
+        #ff83da
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px #00bfff66);
+    animation: rise 1.3s ease both;
+}
+
+/* DESCRIPTION */
+
+.description {
+    max-width: 1000px;
+    color: #b5c4e9;
+    font-size: clamp(25px, 2vw, 18px);
+    line-height: 1.9;
+    margin-top: 30px;
+    animation: rise 1.6s ease both;
+}
+
+/* GLOWING LINE */
+
+.line {
+    width: 100px;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #55eaff,
+        #a78bfa,
+        #ff83da
+    );
+    margin: 25px auto;
+    box-shadow: 0 0 15px #65caff;
+    animation: rise 1.8s ease both;
+}
+
+/* FEATURES */
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    animation: rise 2s ease both;
+}
+
+.feature {
+    padding: 11px 22px;
+    border: 1px solid #39dfff66;
+    border-radius: 30px;
+    color: #8cecff;
+    background: linear-gradient(
+        145deg,
+        #151e3b,
+        #10152d
+    );
+    font-size: 18px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.feature:hover {
+    background: #172f57;
+    border-color: #54eaff;
+    box-shadow: 0 0 25px #00cfff55;
+    transform: translateY(-5px);
+}
+
+/* ENTER BUTTON */
+
+.enter-button {
+    padding: 17px 45px;
+    border: 1px solid #36dfff;
+    border-radius: 40px;
+    background: linear-gradient(
+        90deg,
+        #00bfe9,
+        #795aff,
+        #ff83da
+    );
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #00cfff55;
+    transition: .4s;
+    animation: rise 2.2s ease both;
+}
+
+.enter-button:hover {
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 0 40px #00cfff99;
+}
+
+.arrow {
+    display: inline-block;
+    margin-left: 10px;
+    transition: .3s;
+}
+
+.enter-button:hover .arrow {
+    transform: translateX(7px);
+}
+
+/* BOTTOM TEXT */
+
+.bottom-text {
+    position: fixed;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    color: #8797b8;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ANIMATION */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+
+    nav {
+        padding: 20px 6%;
+    }
+
+    .logo {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .year {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: calc(100vh - 70px);
+        padding: 10px 18px 65px;
+        transform: translateY(-10px);
+    }
+
+    .small-title {
+        letter-spacing: 4px;
+        font-size: 10px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .features {
+        gap: 9px;
+        margin-bottom: 20px;
+    }
+
+    .feature {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+
+    .enter-button {
+        padding: 15px 28px;
+        font-size: 13px;
+    }
+
+    .bottom-text {
+        font-size: 9px;
+    }
+
+    .rotating-ring {
+        width: 280px;
+        height: 280px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+    .rotating-ring,
+    .particle {
+        animation: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="rotating-ring"></div>
+
+<div class="particle p1">✦</div>
+<div class="particle p2">✦</div>
+<div class="particle p3">✦</div>
+<div class="particle p4">✦</div>
+<div class="particle p5">✦</div>
+<div class="particle p6">✦</div>
+<div class="particle p7">✦</div>
+<div class="particle p8">✦</div>
+
+<nav>
+    <div class="logo">My Digital World</div>
+    <div class="year">NDA 2026</div>
+</nav>
+
+<section class="hero">
+
+    <div class="small-title">
+        WELCOME TO MY DIGITAL WORLD
+    </div>
+
+    <h1>
+        Welcome To My Project.
+    </h1>
+
+    <b><p class="description">
+        စိတ်ကူးကောင်းတိုင်းသည် စိတ်ကူးစိတ်သန်းဖြင့် စတင်သည်။
+        တီထွင်ဖန်တီးနိုင်စွမ်းရှိသော ကျွန်ုပ်၏ ပရောဂျက်ပြပွဲမှ ကြိုဆိုပါသည်၊
+        နည်းပညာနှင့် ဆန်းသစ်တီထွင်မှုတို့သည် အတူတူပင်ဖြစ်သည်။
+        ကျွန်ုပ်၏အလုပ်များကို စူးစမ်း၍ ကျွန်ုပ်ဖန်တီးမှုများကို ရှာဖွေနိုင်သည်။
+        ထို့အပြင် ကျွန်ုပ်၏ နောက်ကွယ်က စိတ်ကူးတွေကို အနီးကပ်လေ့လာကြည့်ပါ။
+    </p></b>
+
+    <div class="line"></div>
+
+    <div class="features">
+        <div class="feature">✦ တီထွင်ဖန်တီးနိုင်စွမ်း</div>
+        <div class="feature">✦ ဆန်းသစ်တီထွင်မှု</div>
+        <div class="feature">✦ နည်းပညာ</div>
+    </div>
+
+    <a href="Purpose page 1.html">
+
+        <button class="enter-button" onclick="enterWebsite()">
+        ရည်ရွယ်ချက် ကိုလေ့လာရန်
+        <span class="arrow">→</span>
+    </button>
+
+    </a>
+</section>
+
+<div class="bottom-text">
+    © 2026 MY PROJECT SHOWCASE | DESIGNED WITH CREATIVITY
+</div>
+
+<script>
+function enterWebsite() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

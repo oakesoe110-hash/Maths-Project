@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Digital Awards 2026</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #070b1b;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0,225,255,.16), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(130,60,255,.22), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(30,50,100,.15), transparent 60%),
+        #070b1b;
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    width: 750px;
+    height: 750px;
+    border: 2px solid rgba(0,225,255,.08);
+    border-radius: 50%;
+    top: -250px;
+    right: -200px;
+    box-shadow: 0 0 50px rgba(0,225,255,.08),
+                inset 0 0 50px rgba(0,225,255,.05);
+    animation: rotate 25s linear infinite;
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border: 2px solid rgba(170,80,255,.1);
+    border-radius: 50%;
+    bottom: -200px;
+    left: -150px;
+    box-shadow: 0 0 50px rgba(170,80,255,.1),
+                inset 0 0 50px rgba(170,80,255,.05);
+    animation: rotateReverse 30s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes rotateReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+.particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: #8beaff;
+    border-radius: 50%;
+    opacity: .6;
+    animation: float 7s infinite ease-in-out;
+    pointer-events: none;
+    box-shadow: 0 0 12px #00e5ff;
+    z-index: -1;
+}
+
+.p1 { top: 20%; left: 15%; }
+.p2 { top: 65%; left: 80%; animation-delay: 2s; }
+.p3 { top: 40%; left: 50%; animation-delay: 1s; }
+.p4 { top: 85%; left: 25%; animation-delay: 3s; }
+.p5 { top: 15%; left: 75%; animation-delay: 2.5s; }
+.p6 { top: 75%; left: 45%; animation-delay: 1.5s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-40px); }
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    animation: fadeDown 1s ease;
+    background: rgba(7,11,27,.3);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,225,255,.1);
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00e5ff, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-button {
+    background: transparent;
+    border: 1px solid #00dfff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: linear-gradient(90deg, #0891b2, #7c3aed);
+    color: white;
+    box-shadow: 0 0 20px rgba(0,225,255,.5);
+    transform: translateY(-3px);
+}
+
+.award-logo {
+    width: 115px;
+    height: 115px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #e9c76b;
+    background: #ffffff;
+    box-shadow: 0 0 18px rgba(233,199,107,.4);
+    transition: .4s;
+    animation: logoGlow 3s infinite alternate;
+}
+
+.award-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.award-logo:hover {
+    transform: rotate(10deg) scale(1.12);
+}
+
+@keyframes logoGlow {
+    from { box-shadow: 0 0 8px rgba(233,199,107,.3); }
+    to { box-shadow: 0 0 25px rgba(233,199,107,.7); }
+}
+
+.association-section {
+    width: 90%;
+    max-width: 1150px;
+    margin: 15px auto 0;
+    animation: rise 1.2s ease both;
+}
+
+.association-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.association-card {
+    height: 105px;
+    padding: 12px;
+    background: #ffffff;
+    border: 2px solid rgba(105,202,255,.5);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .4s;
+    box-shadow: 0 0 15px rgba(80,170,255,.12);
+}
+
+.association-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.association-card:hover {
+    transform: translateY(-7px);
+    border-color: #00e5ff;
+    box-shadow: 0 0 25px rgba(0,225,255,.45);
+}
+
+#home {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.small-title {
+    background: linear-gradient(90deg, #00e5ff, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    animation: rise 1s ease both;
+}
+
+.main-title {
+    font-size: clamp(40px, 7vw, 85px);
+    font-weight: 800;
+    line-height: 1.15;
+    background: linear-gradient(90deg, #ffffff, #72d5ff, #c084fc, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px rgba(0,225,255,.15));
+    animation: rise 1.4s ease both;
+}
+
+.subtitle {
+    margin-top: 25px;
+    color: #aab6d2;
+    font-size: 17px;
+    letter-spacing: 2px;
+    animation: rise 1.8s ease both;
+}
+
+.home-cards {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 55px;
+    width: 100%;
+}
+
+.home-card {
+    width: 230px;
+    min-height: 140px;
+    padding: 25px;
+    border: 1px solid rgba(0,225,255,.5);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(20,35,75,.7), rgba(35,20,75,.65));
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: .4s;
+    animation: rise 2s ease both;
+    box-shadow: 0 0 20px rgba(0,225,255,.05);
+}
+
+.home-card:hover {
+    transform: translateY(-12px) scale(1.04);
+    background: linear-gradient(135deg, rgba(0,180,220,.2), rgba(130,60,255,.2));
+    border-color: #c084fc;
+    box-shadow: 0 0 35px rgba(0,225,255,.2),
+                0 0 30px rgba(130,60,255,.15);
+}
+
+.home-card h2 {
+    letter-spacing: 3px;
+    font-size: 20px;
+    background: linear-gradient(90deg, #00e5ff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.home-card p {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #b6c5e0;
+    line-height: 1.6;
+}
+
+.page {
+    display: none;
+    min-height: 85vh;
+    padding: 50px 20px;
+    animation: rise .7s ease;
+}
+
+.page-container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(20,35,75,.65), rgba(35,20,75,.55));
+    border: 1px solid rgba(0,225,255,.3);
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(0,225,255,.08),
+                0 0 35px rgba(130,60,255,.06);
+    backdrop-filter: blur(15px);
+}
+
+.page-heading {
+    text-align: center;
+    font-size: clamp(28px, 5vw, 40px);
+    background: linear-gradient(90deg, #00e5ff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 190px;
+    height: 190px;
+    max-width: 65vw;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 25px;
+    border: 3px solid #00e5ff;
+    background: linear-gradient(135deg, #183c70, #753d9b);
+    box-shadow: 0 0 25px rgba(0,225,255,.2);
+    transition: .4s;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(0,225,255,.4);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.info {
+    padding: 17px;
+    margin: 12px 0;
+    background: rgba(255,255,255,.04);
+    border-radius: 12px;
+    border-left: 3px solid #00e5ff;
+    transition: .3s;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.info:hover {
+    transform: translateX(8px);
+    background: rgba(80,170,255,.12);
+    border-left-color: #c084fc;
+    box-shadow: 0 0 15px rgba(0,225,255,.08);
+}
+
+.info span {
+    background: linear-gradient(90deg, #00e5ff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: bold;
+}
+
+.project-intro {
+    text-align: center;
+    color: #b6c5e0;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.project-section-title {
+    background: linear-gradient(90deg, #00e5ff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 21px;
+    margin: 35px 0 18px;
+    letter-spacing: 1px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(20,35,75,.55), rgba(35,20,75,.45));
+    border: 1px solid rgba(0,225,255,.25);
+    border-radius: 15px;
+    transition: .3s;
+    backdrop-filter: blur(10px);
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: #00e5ff;
+    background: rgba(80,170,255,.1);
+    box-shadow: 0 0 20px rgba(0,225,255,.15);
+}
+
+.project-icon {
+    font-size: 150px;
+    margin-bottom: 12px;
+}
+
+.project-card h3 {
+    background: linear-gradient(90deg, #00e5ff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: #b6c5e0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tech-card .tech-icon {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+}
+
+.tech-card .tech-icon img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+}
+
+.project-card .project-icon {
+    width: 100%;
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+}
+
+.project-card .project-icon img {
+    width: 220px;
+    height: 220px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tech-card {
+    text-align: center;
+    padding: 28px 15px;
+    background: linear-gradient(135deg, rgba(20,35,75,.55), rgba(35,20,75,.45));
+    border: 1px solid rgba(0,225,255,.3);
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.tech-card:hover {
+    transform: translateY(-6px);
+    border-color: #c084fc;
+    box-shadow: 0 0 20px rgba(0,225,255,.15);
+}
+
+.tech-card h3 {
+    background: linear-gradient(90deg, #00e5ff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.tech-card p {
+    color: #b6c5e0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.software-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.software-card {
+    text-align: center;
+    padding: 25px 15px;
+    background: linear-gradient(135deg, rgba(20,35,75,.55), rgba(35,20,75,.45));
+    border: 1px solid rgba(0,225,255,.3);
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.software-card:hover {
+    transform: translateY(-7px);
+    border-color: #c084fc;
+    background: rgba(80,170,255,.1);
+    box-shadow: 0 0 22px rgba(0,225,255,.15);
+}
+
+.software-card img {
+    width: 220px;
+    height: 220px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.software-card h3 {
+    background: linear-gradient(90deg, #00e5ff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.software-card p {
+    color: #b6c5e0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.workflow {
+    border-left: 2px solid #00e5ff;
+    margin: 20px 0 10px 10px;
+    padding-left: 25px;
+}
+
+.workflow-item {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.workflow-item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: #00e5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00e5ff;
+}
+
+.workflow-item h3 {
+    background: linear-gradient(90deg, #00e5ff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.workflow-item p {
+    color: #b6c5e0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.back-button,
+.other-page-button {
+    display: block;
+    margin: 30px auto 0;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back-button {
+    background: linear-gradient(90deg, #00bcd4, #7c3aed);
+    color: white;
+    box-shadow: 0 0 20px rgba(0,225,255,.15);
+}
+
+.back-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(0,225,255,.5);
+}
+
+.other-page-link {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    text-decoration: none;
+}
+
+.other-page-button {
+    display: block;
+    margin: 30px auto 0;
+    padding: 16px 40px;
+    background: linear-gradient(100deg, #0891b2, #7c3aed, #c026d3);
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 0 20px rgba(0,225,255,.2);
+}
+
+.other-page-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 30px rgba(0,225,255,.4);
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(70px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64718c;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+@media(max-width:700px) {
+
+    .association-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .association-card {
+        height: 90px;
+    }
+
+    .association-section {
+        width: 92%;
+    }
+
+    nav {
+        padding: 18px 5%;
+    }
+
+    .nav-right {
+        gap: 8px;
+    }
+
+    .award-logo {
+        width: 92px;
+        height: 92px;
+    }
+
+    .main-title {
+        font-size: 43px;
+    }
+
+    .home-cards {
+        gap: 15px;
+        margin-top: 35px;
+    }
+
+    .home-card {
+        width: min(100%, 280px);
+    }
+
+    .page-container {
+        padding: 25px 18px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .software-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card .project-icon {
+        height: 230px;
+    }
+
+    .project-card .project-icon img {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+@media(max-width:380px) {
+
+    .logo {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .award-logo {
+        width: 78px;
+        height: 78px;
+    }
+
+    .avatar {
+        width: 160px;
+        height: 160px;
+    }
+
+    .project-card .project-icon img {
+        width: 190px;
+        height: 190px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+<div class="particle p4"></div>
+<div class="particle p5"></div>
+<div class="particle p6"></div>
+
+<nav>
+
+    <div class="logo">NDA 2026</div>
+
+    <div class="nav-right">
+
+        <button class="nav-button" onclick="showHome()">
+            HOME
+        </button>
+
+        <div class="award-logo">
+            <img src="../pictures and videos/logo.png" alt="Logo">
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="association-section">
+
+    <div class="association-grid">
+
+        <div class="association-card">
+            <img src="../pictures and videos/Screenshot 2026-11-16 161832.png" alt="Association Logo">
+        </div>
+
+        <div class="association-card">
+            <img src="../pictures and videos/Screenshot 2026-11-16 161847.png" alt="Association Logo">
+        </div>
+
+        <div class="association-card">
+            <img src="../pictures and videos/Screenshot 2026-11-16 161858.png" alt="Association Logo">
+        </div>
+
+        <div class="association-card">
+            <img src="../pictures and videos/Screenshot 2026-11-16 161926.png" alt="Association Logo">
+        </div>
+
+    </div>
+
+</div>
+
+<section id="home">
+
+    <div class="small-title">
+        NATIONAL DIGITAL AWARDS
+    </div>
+
+    <h1 class="main-title">
+        National Digital<br>
+        Awards 2026
+    </h1>
+
+    <p class="subtitle">
+        INNOVATION • CREATIVITY • TECHNOLOGY
+    </p>
+
+    <div class="home-cards">
+
+        <div class="home-card" onclick="showProfile()">
+            <h2>ပရိုဖိုင်</h2>
+            <p>ကျွန်ုပ်၏ကိုယ်ရေးအချက်အလက်များကိုကြည့်ရန် နှိပ်ပါ →</p>
+        </div>
+
+        <div class="home-card" onclick="showProject()">
+            <h2>ကျွန်ုပ်၏လုပ်ငန်းများ</h2>
+            <p>ကျွန်ုပ်၏လုပ်ဆောင်ချက်များနှင့် အသုံးပြုထားသောပစ္စည်းများကိုလေ့လာရန်နှိပ်ပါ →</p>
+        </div>
+
+    </div>
+
+    <a href="Main Project 1.html" class="other-page-link">
+        <button class="other-page-button">
+            ကျွန်ုပ်၏ ပရောဂျက် →
+        </button>
+    </a>
+
+</section>
+
+<section id="profile" class="page">
+
+    <div class="page-container">
+
+        <h1 class="page-heading">
+            ကျွန်ုပ်၏ကိုယ်ရေးအချက်အလက်
+        </h1>
+
+        <div class="avatar">
+            <img src="../pictures and videos/အပြာရောင်နောက်ခံ ID ပုံ.png" alt="My Profile Picture">
+        </div>
+
+        <div class="info">
+            <span>ကျောင်းသားအမည်:</span> မောင်ဧခန့်မော်
+        </div>
+
+        <div class="info">
+            <span>အသက်:</span> ၁၄ နှစ်
+        </div>
+
+        <div class="info">
+            <span>ကျောင်းအမည်:</span> PCEC Private Middle School
+        </div>
+
+        <div class="info">
+            <span>အတန်း:</span> သတ္တမတန်း (၇တန်း)
+        </div>
+
+        <div class="info">
+            <span>မြို့နယ်:</span> တောင်ငူမြို့နယ်
+        </div>
+
+        <div class="info">
+            <span>ပါဝင်ယှဉ်ပြိုင်မည့်အဆင့်:</span> အလယ်တန်းအဆင့်
+        </div>
+
+        <div class="info">
+            <span>ယှဉ်ပြိုင်မည့်ဘာသာရပ်:</span> သင်္ချာ
+        </div>
+
+        <div class="info">
+            <span>ယှဉ်ပြိုင်မည့်ခေါင်းစဉ်:</span>
+            အချိူး၊အချိုးတူ နှင့် ရာခိုင်နှုန်း
+        </div>
+
+        <div class="info">
+            <span>ယှဉ်ပြိုင်မည့်ခေါင်းစဉ်:</span>
+            NDAM(12)
+        </div>
+
+        <button class="back-button" onclick="showHome()">
+            ← BACK TO HOME
+        </button>
+
+    </div>
+
+</section>
+
+<section id="project" class="page">
+
+    <div class="page-container">
+
+        <h1 class="page-heading">
+            MY PROJECT
+        </h1>
+
+        <p class="project-intro">
+            Welcome to my project showcase!
+            This website was created to present the National Digital Awards 2026
+            and introduce my profile, project features, and development tools.
+        </p>
+
+        <h2 class="project-section-title">
+            WHAT IS INCLUDED?
+        </h2>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <div class="project-icon">🏠</div>
+                <h3>Home Page</h3>
+                <b><p>A welcome page featuring the National Digital Awards 2026 title, design, and navigation options.</p></b>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">👤</div>
+                <h3>My Profile</h3>
+                <b><p>A personal profile section showing my information, skills, interests, and future goal.</p></b>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🏆</div>
+                <h3>Award Branding</h3>
+                <b><p>An NDA 2026 logo and association logo section to give the website an award-themed appearance.</p></b>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">✨</div>
+                <h3>Visual Effects</h3>
+                <b><p>Animated floating particles, glowing effects, hover animations, and gradient backgrounds.</p></b>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">📱</div>
+                <h3>Responsive Design</h3>
+                <b><p>A flexible layout that adjusts to different screen sizes, including phones and computers.</p></b>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🔗</div>
+                <h3>Page Navigation</h3>
+                <b><p>Interactive buttons that allow visitors to move between the home, profile, and project pages.</p></b>
+            </div>
+
+        </div>
+
+        <h2 class="project-section-title">
+            PROGRAMMING LANGUAGES
+        </h2>
+
+        <div class="tech-grid">
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="../pictures and videos/33.png" alt="HTML Logo">
+                </div>
+
+                <h3>HTML</h3>
+
+                <b><p>
+                    Used to create the structure and content of the website.
+                </p></b>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="../pictures and videos/11.jpg" alt="CSS Logo">
+                </div>
+
+                <h3>CSS</h3>
+
+                <b><p>
+                    Used to design the layout, colors, animations,
+                    and responsive appearance.
+                </p></b>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="../pictures and videos/22.jpg" alt="JavaScript Logo">
+                </div>
+
+                <h3>JavaScript</h3>
+
+                <b><p>
+                    Used to make the website interactive and control page navigation.
+                </p></b>
+
+            </div>
+
+        </div>
+
+        <h2 class="project-section-title">
+            SOFTWARE I USED
+        </h2>
+
+        <div class="software-grid">
+
+            <div class="software-card">
+                <img src="../pictures and videos/visual.jpg" alt="Visual Studio Code Logo">
+                <h3>Visual Studio Code</h3>
+                <b><p>My main code editor, used to write, organize, and edit the HTML, CSS, and JavaScript files.</p></b>
+            </div>
+
+            <div class="software-card">
+                <img src="../pictures and videos/Screenshot 2026-11-17 163652.png" alt="Google Chrome Logo">
+                <h3>Google Chrome</h3>
+                <b><p>Used to open, test, debug, and preview my website while developing the project.</p></b>
+            </div>
+
+            <div class="software-card">
+                <img src="../pictures and videos/Screenshot 2026-11-17 164048.png" alt="Adobe Photoshop Logo">
+                <h3>Adobe Photoshop</h3>
+                <b><p>Used for editing images, adjusting visual elements, and preparing graphics for my project.</p></b>
+            </div>
+
+        </div>
+
+        <h2 class="project-section-title">
+            HARDWARE I USED
+        </h2>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+
+                <div class="project-icon">
+                    <img src="../pictures and videos/i312Gen.jpg" alt="Acer Laptop">
+                </div>
+
+                <h3>Acer i3 12th Gen</h3>
+
+                <b><p>
+                    I use this Acer laptop to write, design, organize,
+                    and edit the HTML, CSS, and JavaScript files.
+                </p></b>
+
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-icon">
+                    <img src="..pictures and videos/111.jpg" alt="Nothing Phone">
+                </div>
+
+                <h3>Nothing 3a Lite</h3>
+
+                <b><p>
+                    Used to open, test, and preview the website
+                    while developing the project.
+                </p></b>
+
+            </div>
+
+        </div>
+
+        <h2 class="project-section-title">
+            HOW I BUILT THIS PROJECT
+        </h2>
+
+        <div class="workflow">
+
+            <div class="workflow-item">
+                <h3>Step 1 — Planning</h3>
+                <p>Planned the website structure, pages, and features.</p>
+            </div>
+
+            <div class="workflow-item">
+                <h3>Step 2 — Building</h3>
+                <p>Used HTML to build the website structure.</p>
+            </div>
+
+            <div class="workflow-item">
+                <h3>Step 3 — Designing</h3>
+                <p>Used CSS to create the dark theme, layouts, animations, and responsive design.</p>
+            </div>
+
+            <div class="workflow-item">
+                <h3>Step 4 — Adding Interactivity</h3>
+                <p>Used JavaScript to make the navigation buttons and page switching work.</p>
+            </div>
+
+            <div class="workflow-item">
+                <h3>Step 5 — Testing</h3>
+                <p>Tested the website in a browser and adjusted the layout for different screen sizes.</p>
+            </div>
+
+        </div>
+
+        <button class="back-button" onclick="showHome()">
+            ← BACK TO HOME
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 National Digital Awards | All Rights Reserved
+</footer>
+
+<script>
+
+function hideAllPages() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("profile").style.display = "none";
+    document.getElementById("project").style.display = "none";
+}
+
+function showHome() {
+    hideAllPages();
+    document.getElementById("home").style.display = "flex";
+    window.scrollTo(0, 0);
+}
+
+function showProfile() {
+    hideAllPages();
+    document.getElementById("profile").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+function showProject() {
+    hideAllPages();
+    document.getElementById("project").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+</html>

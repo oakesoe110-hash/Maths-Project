@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>သင်္ချာစကြဝဠာ</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans Myanmar', 'Myanmar Text', 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #070b1b;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, #5425aa55, transparent 35%),
+        radial-gradient(circle at 85% 75%, #007cbd44, transparent 35%),
+        radial-gradient(circle at 50% 50%, #171d4a55, transparent 70%);
+    z-index: -2;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.sparkle {
+    position: absolute;
+    color: #8cecff;
+    text-shadow: 0 0 10px #00d9ff, 0 0 25px #00aaff;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: .1; transform: scale(.5); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.rotating-ring {
+    position: fixed;
+    width: 430px;
+    height: 430px;
+    border: 1px solid #39dfff22;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    animation: backgroundRotate 35s linear infinite;
+}
+
+.rotating-ring::before,
+.rotating-ring::after {
+    content: "";
+    position: absolute;
+    inset: 35px;
+    border: 1px dashed #8b78ff33;
+    border-radius: 50%;
+}
+
+.rotating-ring::after {
+    inset: 85px;
+    border-style: solid;
+    border-color: #ff83da22;
+}
+
+@keyframes backgroundRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #080d20cc;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: #69eaff;
+    text-shadow: 0 0 15px #00cfff;
+}
+
+.header-text {
+    color: #91a9d5;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+#home {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.hero-orbit {
+    position: relative;
+    display: inline-block;
+    padding: 28px 45px;
+    isolation: isolate;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-orbit::before {
+    border-top-color: #55eaff;
+    border-bottom-color: #a78bfa;
+    transform: rotate(-12deg) scaleX(1.18);
+    animation: orbitSpin 9s linear infinite;
+    filter: drop-shadow(0 0 8px #00d9ff);
+}
+
+.hero-orbit::after {
+    inset: 8px -12px;
+    border-left-color: #ff83da;
+    border-right-color: #65eaff;
+    transform: rotate(25deg) scaleX(1.12);
+    animation: orbitReverse 13s linear infinite;
+    filter: drop-shadow(0 0 8px #ff83da);
+}
+
+@keyframes orbitSpin {
+    from { transform: rotate(-12deg) scaleX(1.18); }
+    to { transform: rotate(348deg) scaleX(1.18); }
+}
+
+@keyframes orbitReverse {
+    from { transform: rotate(25deg) scaleX(1.12); }
+    to { transform: rotate(-335deg) scaleX(1.12); }
+}
+
+.hero-title {
+    font-size: clamp(35px, 7vw, 76px);
+    font-weight: 900;
+    background: linear-gradient(90deg, #65eaff, #a78bfa, #ff83da);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px #00bfff66);
+}
+
+.hero-description {
+    max-width: 650px;
+    color: #b5c4e9;
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 20px auto 45px;
+}
+
+.section-grid {
+    width: 100%;
+    max-width: 1150px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.home-card {
+    min-height: 215px;
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #151e3b, #10152d);
+    border: 1px solid #4b8dca66;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: .35s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-card:hover {
+    transform: translateY(-10px) scale(1.025);
+    border-color: #54eaff;
+    box-shadow: 0 0 30px #00cfff55;
+}
+
+.home-card .icon {
+    font-size: 48px;
+    margin-bottom: 17px;
+    filter: drop-shadow(0 0 12px #00d9ff88);
+}
+
+.home-card h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.home-card p {
+    color: #aab9dd;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+    min-height: calc(100vh - 75px);
+    padding: 45px 7%;
+    animation: appear .4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.page-title {
+    font-size: 32px;
+    color: #70eaff;
+    text-shadow: 0 0 15px #00cfff66;
+}
+
+.back-btn,
+.action-btn,
+.next-btn {
+    padding: 12px 24px;
+    background: #172f57;
+    border: 1px solid #36dfff;
+    color: #75eaff;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.back-btn:hover,
+.action-btn:hover,
+.next-btn:hover {
+    background: #00bfe9;
+    color: #07101f;
+    box-shadow: 0 0 20px #00cfff;
+}
+
+.next-btn {
+    background: linear-gradient(90deg, #00bfe9, #795aff);
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 23px;
+}
+
+.card {
+    padding: 28px;
+    background: linear-gradient(145deg, #151e3b, #10152d);
+    border: 1px solid #4b8dca55;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #54eaff;
+    box-shadow: 0 0 25px #00cfff33;
+}
+
+.card .icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aab9dd;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+/* THEME-MATCHED VIDEO FILES */
+.extra-video-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.extra-video-title {
+    color: #75eaff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.extra-video-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #172f57;
+    border: 1px solid #36dfff;
+    color: #75eaff;
+    font-size: 13px;
+}
+
+.extra-video-frame video {
+    width: 100%;
+    max-height: 460px;
+    border-radius: 14px;
+    border: 1px solid #52dcff66;
+    background: #07101f;
+    box-shadow: 0 0 20px #00cfff22;
+}
+
+.extra-video-caption {
+    margin-top: 16px;
+    color: #c4d3f1;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.purpose-link {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 0;
+    padding: 16px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00bfe9, #795aff);
+    color: white;
+    font-weight: bold;
+    border: 1px solid #65eaff;
+    transition: .3s;
+}
+
+.purpose-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #00cfff88;
+}
+
+.lesson-detail {
+    display: none;
+    margin-top: 30px;
+    padding: 35px;
+    background: linear-gradient(145deg, #121e3c, #0d152b);
+    border: 1px solid #43dfff77;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00cfff18;
+    animation: appear .4s ease;
+}
+
+.lesson-detail h2 {
+    color: #75eaff;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.lesson-detail h3 {
+    color: #b99aff;
+    margin: 25px 0 12px;
+}
+
+.lesson-detail p {
+    color: #c4d3f1;
+    line-height: 2;
+    margin: 12px 0;
+}
+
+.lesson-detail ul {
+    color: #c4d3f1;
+    line-height: 2.2;
+    margin-left: 25px;
+}
+
+.formula {
+    padding: 20px;
+    margin: 18px 0;
+    background: #0a1530;
+    border-left: 4px solid #52dcff;
+    border-radius: 10px;
+    color: #75eaff;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 2;
+}
+
+.example {
+    padding: 20px;
+    margin: 15px 0;
+    background: #172442;
+    border-radius: 12px;
+    color: #c7d6f5;
+    line-height: 2;
+}
+
+.lesson-image {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    margin: 30px auto;
+    padding: 8px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #00d9ff, #795aff, #ff83da);
+    box-shadow:
+        0 0 12px #00d9ff55,
+        0 0 30px #795aff33;
+    transition: .35s ease;
+}
+
+.lesson-image:hover {
+    transform: scale(1.015);
+    box-shadow:
+        0 0 18px #00d9ff88,
+        0 0 40px #795aff55;
+}
+
+.lesson-footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px solid #ffffff20;
+    margin-top: 40px;
+    padding-top: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #b5c4e9;
+    margin-bottom: 10px;
+}
+
+.progress-bg {
+    height: 12px;
+    background: #202c49;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00d9ff, #9b72ff);
+    transition: .5s;
+}
+
+.question-card {
+    max-width: 850px;
+    padding: 35px;
+    background: linear-gradient(145deg, #151e3b, #10152d);
+    border: 1px solid #4b8dca66;
+    border-radius: 22px;
+}
+
+.question {
+    font-size: 22px;
+    line-height: 1.9;
+    margin: 30px 0;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.answers button {
+    text-align: left;
+    padding: 17px;
+    border: 1px solid #4b8dca;
+    background: #172341;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.answers button:hover {
+    background: #24446d;
+    border-color: #5deaff;
+}
+
+.answers button:disabled {
+    cursor: default;
+    opacity: .8;
+}
+
+.feedback {
+    margin-top: 22px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+input {
+    padding: 15px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+    border: 1px solid #50cfff;
+    background: #101a32;
+    color: white;
+    font-size: 17px;
+    outline: none;
+}
+
+input:focus {
+    box-shadow: 0 0 15px #00cfff66;
+}
+
+.exercise-tabs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    padding: 13px 25px;
+    border-radius: 25px;
+    border: 1px solid #4b8dca;
+    background: #172341;
+    color: #c4d3f1;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab-btn.active {
+    background: linear-gradient(90deg, #00bfe9, #795aff);
+    color: white;
+    border-color: #65eaff;
+}
+
+.achievement {
+    padding: 28px;
+    border: 1px solid #596b9b;
+    background: #17213c;
+    border-radius: 18px;
+    text-align: center;
+    transition: .3s;
+}
+
+.achievement span {
+    font-size: 45px;
+}
+
+.achievement h3 {
+    margin: 13px 0;
+}
+
+.achievement p {
+    color: #aab9dd;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.locked {
+    opacity: .3;
+    filter: grayscale(1);
+}
+
+.unlocked {
+    border-color: #5dffad;
+    box-shadow: 0 0 20px #5dffad22;
+}
+
+.result-box {
+    display: none;
+    padding: 30px;
+    margin-top: 25px;
+    border: 1px solid #50dfff;
+    background: #101d38;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.result-box h2 {
+    color: #70eaff;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.result-box p {
+    color: #c4d3f1;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8797b8;
+    border-top: 1px solid #ffffff22;
+    line-height: 1.8;
+}
+
+@media(min-width:851px){
+    .section-grid .home-card:last-child{
+        grid-column:2;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero-orbit {
+        padding: 22px 12px;
+    }
+
+    .hero-orbit::before {
+        transform: rotate(-12deg) scaleX(1.02);
+    }
+
+    .hero-orbit::after {
+        inset: 8px -4px;
+    }
+
+    .rotating-ring {
+        width: 280px;
+        height: 280px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .section-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-card {
+        min-height: 170px;
+    }
+
+    .page-title {
+        font-size: 25px;
+    }
+
+    .page {
+        padding: 30px 5%;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .question-card {
+        padding: 22px;
+    }
+
+    .lesson-detail {
+        padding: 22px;
+    }
+
+    .lesson-image {
+        border-radius: 14px;
+        padding: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div class="rotating-ring"></div>
+
+<header>
+    <div class="logo">✦ 📐 Grade 7 သင်္ချာ</div>
+    <div class="header-text">သင့်ကိုယ်ပိုင် သင်ယူလေ့လာရေးကမ္ဘာ</div>
+</header>
+
+<main id="home">
+
+    <div class="hero-orbit">
+        <h1 class="hero-title">သင်္ချာစကြဝဠာ</h1>
+    </div>
+
+    <p class="hero-description">
+        သင်္ချာဘာသာရပ်ကို ပုံစံအသစ်တစ်မျိုးဖြင့် လေ့လာလိုက်ပါ။
+        သင်ခန်းစာအသစ်များကို သင်ယူပါ၊ လေ့ကျင့်ခန်းများကို ဖြေဆိုပါ၊
+        သင့်ဉာဏ်ရည်ကို စမ်းသပ်ပါ၊ ဆုတံဆိပ်များကိုလည်း ရယူလိုက်ပါ။
+    </p>
+
+    <div class="section-grid">
+
+        <div class="home-card" onclick="openPage('lessons')">
+            <div class="icon">📚</div>
+            <h2>သင်္ချာသင်ခန်းစာများ</h2>
+            <p>သင်္ချာအကြောင်းအရာများကို အဆင့်ဆင့် လေ့လာပါ။</p>
+        </div>
+
+        <div class="home-card" onclick="openPage('extra')">
+            <div class="icon">🚀</div>
+            <h2>အပိုသင်ခန်းစာများ</h2>
+            <p>အသုံးဝင်သော နည်းလမ်းများနှင့် သင်္ချာအယူအဆများကို ရှာဖွေလေ့လာပါ။</p>
+        </div>
+
+        <div class="home-card" onclick="openPage('exercises')">
+            <div class="icon">✏️</div>
+            <h2>လေ့ကျင့်ခန်းများ</h2>
+            <p>အဓိကနှင့် အပိုလေ့ကျင့်ခန်းမေးခွန်းများကို ဖြေဆိုပါ။</p>
+        </div>
+
+        <div class="home-card" onclick="openPage('quiz')">
+            <div class="icon">🧠</div>
+            <h2>သင်္ချာဉာဏ်စမ်း</h2>
+            <p>သင်္ချာဗဟုသုတများကို စမ်းသပ်ဖြေဆိုပါ။</p>
+        </div>
+
+        <div class="home-card" onclick="openPage('achievements')">
+            <div class="icon">🏆</div>
+            <h2>အောင်မြင်မှုမှတ်တမ်း</h2>
+            <p>ဆုတံဆိပ်များရယူပြီး သင်၏တိုးတက်မှုကို ကြည့်ရှုပါ။</p>
+        </div>
+
+        <div class="home-card" onclick="openPage('videofiles')">
+            <div class="icon">🎬</div>
+            <h2>Video File</h2>
+            <p>သင်ခန်းစာ ဗီဒီယိုဖိုင်များကို ဤစာမျက်နှာတွင် ကြည့်ရှုပါ။</p>
+        </div>
+
+        <div class="home-card" onclick="openPage('conclusion')">
+            <div class="icon">✨</div>
+            <h2>နိဂုံးချုပ်</h2>
+            <p>သင်ယူလေ့လာမှုခရီးစဉ်၏ နောက်ဆုံးစာတိုကို ဖတ်ရှုပါ။</p>
+        </div>
+
+    </div>
+
+    <a class="purpose-link" href="Thankful Letter page 1.html">📖 ကျေးဇူးတင်လွှာ</a>
+
+</main>
+
+<section class="page" id="lessons">
+
+    <div class="page-heading">
+        <h1 class="page-title">📚 သင်္ချာသင်ခန်းစာများ</h1>
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">➗</div>
+            <h3>အချိုး</h3>
+            <p>အပိုင်းကိန်း၏ ပိုင်းဝေ၊ ပိုင်းခြေနှင့် တွက်ချက်နည်းများကို လေ့လာပါ။</p>
+            <button class="action-btn" onclick="showLesson('fractions')">သင်ခန်းစာဖွင့်ရန် →</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>တိုက်ရိုက်အချိုး</h3>
+            <p>ရာခိုင်နှုန်းဆိုင်ရာ ပုံသေနည်းများနှင့် တွက်ချက်နည်းများကို လေ့လာပါ။</p>
+            <button class="action-btn" onclick="showLesson('percentages')">သင်ခန်းစာဖွင့်ရန် →</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📐</div>
+            <h3>မြေပုံနှင့် အခြားပုံစံများ အချိုး</h3>
+            <p>ပုံသဏ္ဌာန်များ၊ ပတ်လည်အနားနှင့် ဧရိယာတို့ကို လေ့လာပါ။</p>
+            <button class="action-btn" onclick="showLesson('geometry')">သင်ခန်းစာဖွင့်ရန် →</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔢</div>
+            <h3>ပြောင်းပြန်အချိုးတူ</h3>
+            <p>ကိန်းရှင်များကို နားလည်ပြီး ညီမျှခြင်းများကို ဖြေရှင်းပါ။</p>
+            <button class="action-btn" onclick="showLesson('algebra')">သင်ခန်းစာဖွင့်ရန် →</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">💯</div>
+            <h3>ရာခိုင်နှုန်း</h3>
+            <p>ရာခိုင်နှုန်း၏ အဓိပ္ပာယ်၊ ပုံသေနည်းနှင့် လက်တွေ့တွက်ချက်နည်းများကို လေ့လာပါ။</p>
+            <button class="action-btn" onclick="showLesson('percentage')">သင်ခန်းစာဖွင့်ရန် →</button>
+        </div>
+
+    </div>
+
+    <div class="lesson-detail" id="lessonDetail">
+        <h2 id="lessonTitle"></h2>
+        <div id="lessonText"></div>
+
+        <div class="lesson-footer">
+            <button class="action-btn" onclick="completeLesson()">သင်ခန်းစာပြီးဆုံးကြောင်း မှတ်သားရန် ✓</button>
+            <button class="next-btn" onclick="nextLesson()">နောက်သင်ခန်းစာ →</button>
+        </div>
+    </div>
+
+    <div class="section-navigation">
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+        <button class="next-btn" onclick="openPage('extra')">အပိုသင်ခန်းစာများသို့ →</button>
+    </div>
+
+</section>
+
+<section class="page" id="extra">
+
+    <div class="page-heading">
+        <h1 class="page-title">🚀 အပိုသင်ခန်းစာများ</h1>
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>အမြန်တွက်ချက်နည်းများ</h3>
+            <p>တွက်ချက်မှုများကို ပိုမိုလျင်မြန်စေသော နည်းလမ်းများကို လေ့လာပါ။</p>
+            <button class="action-btn" onclick="showExtra('tricks')">သင်ခန်းစာကြည့်ရန် →</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌍</div>
+            <h3>လက်တွေ့ဘဝနှင့် သင်္ချာ</h3>
+            <p>နေ့စဉ်ဘဝတွင် သင်္ချာကို မည်သို့အသုံးပြုကြောင်း လေ့လာပါ။</p>
+            <button class="action-btn" onclick="showExtra('real')">သင်ခန်းစာကြည့်ရန် →</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔥</div>
+            <h3>အဆင့်မြင့်သင်္ချာ</h3>
+            <p>ပိုမိုစိန်ခေါ်မှုရှိသော သင်္ချာအယူအဆများကို လေ့လာပါ။</p>
+            <button class="action-btn" onclick="showExtra('advanced')">သင်ခန်းစာကြည့်ရန် →</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📏</div>
+            <h3>သင်္ချာပုံသေနည်းများ</h3>
+            <p>အရေးကြီးသော ပုံသေနည်းများနှင့် အသုံးပြုပုံများကို ပြန်လည်လေ့လာပါ။</p>
+            <button class="action-btn" onclick="showExtra('formulas')">သင်ခန်းစာကြည့်ရန် →</button>
+        </div>
+
+    </div>
+
+    <div class="lesson-detail" id="extraDetail">
+        <h2 id="extraTitle"></h2>
+        <div id="extraText"></div>
+    </div>
+
+    <div class="section-navigation">
+        <button class="back-btn" onclick="openPage('lessons')">← ယခင်စာမျက်နှာ</button>
+        <button class="next-btn" onclick="openPage('exercises')">လေ့ကျင့်ခန်းများသို့ →</button>
+    </div>
+
+</section>
+
+<section class="page" id="exercises">
+
+    <div class="page-heading">
+        <h1 class="page-title">✏️ လေ့ကျင့်ခန်းများ</h1>
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+    </div>
+
+    <div class="exercise-tabs">
+        <button class="tab-btn active" id="mainTab" onclick="switchExercise('main')">
+            Part 1 — အခြေခံအချိုးမေးခွန်းများ
+        </button>
+
+        <button class="tab-btn" id="extraTab" onclick="switchExercise('extra')">
+            Part 2 — စာသားပုစ္ဆာနှင့် စိန်ခေါ်မှုများ
+        </button>
+    </div>
+
+    <div class="question-card">
+
+        <div class="progress-info">
+            <span id="exerciseType">အဓိကလေ့ကျင့်ခန်းများ</span>
+            <span id="exerciseCount">မေးခွန်း ၁ / ၁၀</span>
+        </div>
+
+        <div class="progress-bg">
+            <div class="progress" id="exerciseProgress"></div>
+        </div>
+
+        <h3 style="color:#70eaff;margin-top:25px;">အောက်ပါ အချိုးနှင့် ရာခိုင်နှုန်းမေးခွန်းများကို ဖြေဆိုပါ။</h3>
+
+        <div class="question" id="exerciseQuestion"></div>
+
+        <input type="text" id="exerciseAnswer" placeholder="အဖြေကို ရိုက်ထည့်ပါ (ဥပမာ 1:2 သို့မဟုတ် 25)">
+
+        <br><br>
+
+        <button class="action-btn" id="checkExerciseBtn" onclick="checkExercise()">
+            အဖြေတင်သွင်းရန် ✓
+        </button>
+
+        <p class="feedback" id="exerciseFeedback"></p>
+
+        <button class="next-btn" id="nextExerciseBtn"
+        onclick="nextExercise()" style="display:none;margin-top:20px;">
+            နောက်မေးခွန်း →
+        </button>
+
+        <div class="result-box" id="exerciseResult">
+            <h2>🎉 လေ့ကျင့်ခန်းပြီးဆုံးပါပြီ!</h2>
+            <p id="exerciseResultText"></p>
+            <button class="action-btn" onclick="restartExercises()">ပြန်လည်လေ့ကျင့်ရန် ↻</button>
+        </div>
+
+    </div>
+
+    <div class="section-navigation">
+        <button class="back-btn" onclick="openPage('extra')">← အပိုသင်ခန်းစာများ</button>
+        <button class="next-btn" onclick="openPage('quiz')">သင်္ချာဉာဏ်စမ်းသို့ →</button>
+    </div>
+
+</section>
+
+<section class="page" id="quiz">
+
+    <div class="page-heading">
+        <h1 class="page-title">🧠 အချိုးနှင့် ရာခိုင်နှုန်း ဉာဏ်စမ်း</h1>
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+    </div>
+
+    <div class="question-card">
+
+        <div class="progress-info">
+            <span>အချိုးနှင့် ရာခိုင်နှုန်း — မှန်ကန်သောအဖြေကို ရွေးချယ်ပါ</span>
+            <span id="quizNumber">မေးခွန်း ၁ / ၁၀</span>
+        </div>
+
+        <div class="progress-bg">
+            <div class="progress" id="quizProgress"></div>
+        </div>
+
+        <div class="question" id="quizQuestion"></div>
+        <div class="answers" id="quizAnswers"></div>
+        <p class="feedback" id="quizFeedback"></p>
+
+        <button class="next-btn" id="nextQuizBtn"
+        onclick="nextQuiz()" style="display:none;margin-top:20px;">
+            နောက်မေးခွန်း →
+        </button>
+
+        <div class="result-box" id="quizResult">
+            <h2>🏆 အချိုးနှင့် ရာခိုင်နှုန်း ဉာဏ်စမ်းပြီးဆုံးပါပြီ!</h2>
+            <p id="quizResultText"></p>
+            <button class="action-btn" onclick="restartQuiz()">ဉာဏ်စမ်းပြန်ဖြေမည် ↻</button>
+        </div>
+
+    </div>
+
+    <div class="section-navigation">
+        <button class="back-btn" onclick="openPage('exercises')">← လေ့ကျင့်ခန်းများ</button>
+        <button class="next-btn" onclick="openPage('achievements')">အောင်မြင်မှုများကြည့်ရန် →</button>
+    </div>
+
+</section>
+
+<section class="page" id="achievements">
+
+    <div class="page-heading">
+        <h1 class="page-title">🏆 အောင်မြင်မှုမှတ်တမ်း</h1>
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+    </div>
+
+    <div class="card" style="margin-bottom:30px;">
+
+        <h3>🌟 သင်၏သင်ယူမှုတိုးတက်မှု</h3>
+
+        <div class="progress-info">
+            <span>စုစုပေါင်းပြီးမြောက်မှု</span>
+            <span id="progressText">0%</span>
+        </div>
+
+        <div class="progress-bg">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        <p id="stats">သင်ခန်းစာများ: ၀ | လေ့ကျင့်ခန်းများ: ၀ | ဉာဏ်စမ်း: ၀</p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="achievement locked" id="badge1">
+            <span>📖</span>
+            <h3>ပထမဆုံးခြေလှမ်း</h3>
+            <p>ပထမဆုံးသင်ခန်းစာတစ်ခုကို ပြီးဆုံးအောင် လေ့လာပါ။</p>
+        </div>
+
+        <div class="achievement locked" id="badge2">
+            <span>✏️</span>
+            <h3>လေ့ကျင့်ရေးသူရဲကောင်း</h3>
+            <p>အဓိကလေ့ကျင့်ခန်းများကို ပြီးဆုံးအောင် ဖြေဆိုပါ။</p>
+        </div>
+
+        <div class="achievement locked" id="badge3">
+            <span>🧠</span>
+            <h3>ဉာဏ်စမ်းကျွမ်းကျင်သူ</h3>
+            <p>ဉာဏ်စမ်းမေးခွန်း အနည်းဆုံး ၈ ခု မှန်အောင် ဖြေဆိုပါ။</p>
+        </div>
+
+        <div class="achievement locked" id="badge4">
+            <span>👑</span>
+            <h3>သင်္ချာပညာရှင်</h3>
+            <p>အဓိကသင်ခန်းစာ ၅ ခုလုံးကို ပြီးဆုံးအောင် လေ့လာပါ။</p>
+        </div>
+
+        <div class="achievement locked" id="badge5">
+            <span>🌟</span>
+            <h3>အမှတ်ပြည့်ရရှိသူ</h3>
+            <p>ဉာဏ်စမ်းမေးခွန်း ၁၀ ခုလုံး မှန်အောင် ဖြေဆိုပါ။</p>
+        </div>
+
+        <div class="achievement locked" id="badge6">
+            <span>💎</span>
+            <h3>သင်္ချာချန်ပီယံ</h3>
+            <p>သင်ခန်းစာများ၊ လေ့ကျင့်ခန်းများနှင့် ဉာဏ်စမ်းကို ပြီးဆုံးပါ။</p>
+        </div>
+
+        <div class="achievement locked" id="badge7">
+            <span>🚀</span>
+            <h3>စိန်ခေါ်မှုကျွမ်းကျင်သူ</h3>
+            <p>အပိုလေ့ကျင့်ခန်းများကို ပြီးဆုံးအောင် ဖြေဆိုပါ။</p>
+        </div>
+
+    </div>
+
+    <div class="section-navigation">
+        <button class="back-btn" onclick="openPage('quiz')">← ဉာဏ်စမ်းစာမျက်နှာ</button>
+        <button class="next-btn" onclick="openPage('videofiles')">Video File သို့ →</button>
+    </div>
+
+</section>
+
+<section class="page" id="videofiles">
+
+    <div class="page-heading">
+        <h1 class="page-title">🎬 Video File · ဗီဒီယိုဖိုင်များ</h1>
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+    </div>
+
+    <div class="question-card" style="max-width:980px;">
+
+        <div class="extra-video-box">
+            <div class="extra-video-header">
+                <div class="extra-video-title">🎥 Ratio (အချိုး)</div>
+                <span class="extra-video-badge">Video File · သင်ခန်းစာဗီဒီယို</span>
+            </div>
+            <div class="extra-video-frame">
+                <video id="geographyVideoFile" controls preload="metadata">
+                    <source src="../pictures and videos/An Intro to Ratios _ What is a Ratio_ _ Understanding Ratios _ Math with Mr. J.mp4" type="video/mp4">
+                </video>
+            </div>
+            <p class="extra-video-caption">
+                💡 <strong>ဗီဒီယိုအကြောင်းအရာ -</strong> အချိုး (Ratios)၊ အချိုးတူ (Equivalent Ratios)၊ တိုက်ရိုက်နှင့် ပြောင်းပြန်အချိုးတူ (Direct & Inverse Proportion)တွက်ချက်နည်းများကို ရှင်းလင်းဖော်ပြထားသော သင်ခန်းစာ ဗီဒီယိုဖိုင် ဖြစ်သည်။
+            </p>
+        </div>
+
+    </div>
+
+      <div class="page-heading">
+        <h1 class="page-title">🎬 Video File · ဗီဒီယိုဖိုင်များ</h1>
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+    </div>
+
+    <div class="question-card" style="max-width:980px;">
+
+        <div class="extra-video-box">
+            <div class="extra-video-header">
+                <div class="extra-video-title">🎥 Percentage (ရာခိုင်နှုန်း)</div>
+                <span class="extra-video-badge">Video File · သင်ခန်းစာဗီဒီယို</span>
+            </div>
+            <div class="extra-video-frame">
+                <video id="geographyVideoFile" controls preload="metadata">
+                    <source src="../pictures and videos/Finding a Percent of a Number _ Calculating Percentages.mp4" type="video/mp4">
+                </video>
+            </div>
+            <p class="extra-video-caption">
+                💡 <strong>ဗီဒီယိုအကြောင်းအရာ -</strong>ရာခိုင်နှုန်း (Percentage) တွက်ချက်နည်းများကို ရှင်းလင်းဖော်ပြထားသော သင်ခန်းစာ ဗီဒီယိုဖိုင် ဖြစ်သည်။
+        </div>
+
+    </div>
+
+    <div class="section-navigation">
+        <button class="back-btn" onclick="openPage('achievements')">← အောင်မြင်မှုမှတ်တမ်း</button>
+        <button class="next-btn" onclick="openPage('conclusion')">နိဂုံးချုပ်သို့ →</button>
+    </div>
+
+</section>
+
+<section class="page" id="conclusion">
+
+    <div class="page-heading">
+        <h1 class="page-title">✨ နိဂုံးချုပ်</h1>
+        <button class="back-btn" onclick="goHome()">← ပင်မစာမျက်နှာ</button>
+    </div>
+
+    <div class="lesson-detail" style="display:block;text-align:center;padding:45px 30px;">
+
+        <div style="font-size:65px;margin-bottom:20px;">🌟</div>
+
+        <h2 style="font-size:30px;">
+            သင်္ချာပညာရှင်တိုင်းသည် ပထမဆုံးခြေလှမ်းတစ်လှမ်းမှ စတင်ခဲ့ကြသည်။
+        </h2>
+
+        <p style="font-size:18px;max-width:760px;margin:20px auto;">
+            ယခုအခါ သင်သည် သင်ခန်းစာများကို လေ့လာခဲ့ပြီး၊
+            အသုံးဝင်သော နည်းလမ်းများကို သိရှိခဲ့သည်။
+            လေ့ကျင့်ခန်းများကို ဖြေဆိုခဲ့ပြီး သင်၏သင်္ချာစဉ်းစားနိုင်စွမ်းကိုလည်း
+            စမ်းသပ်ခဲ့ပြီးဖြစ်သည်။
+
+            သင်္ချာလေ့လာခြင်းသည် အရာရာကို ပြီးပြည့်စုံအောင်
+            လုပ်ဆောင်နိုင်ခြင်းသာ မဟုတ်ပါ။
+            မေးခွန်းများမေးမြန်းခြင်း၊ နည်းလမ်းအမျိုးမျိုးဖြင့် ကြိုးစားခြင်းနှင့်
+            နေ့စဉ်အနည်းငယ်စီ တိုးတက်လာခြင်းတို့သည် ပိုမိုအရေးကြီးပါသည်။
+        </p>
+
+        <div class="formula" style="max-width:650px;margin:25px auto;">
+            စူးစမ်းလိုစိတ်ဖြင့် သင်ယူပါ။<br>
+            ဇွဲလုံ့လဖြင့် လေ့ကျင့်ပါ။<br>
+            ယုံကြည်မှုဖြင့် အောင်မြင်ပါ။
+        </div>
+
+        <p style="font-size:17px;">
+            ဆက်လက်တွေးခေါ်ပါ၊ ဆက်လက်လေ့လာပါ၊ ဘယ်တော့မှ လက်မလျှော့ပါနှင့်။
+            သင်၏နောက်ထပ်ရှာဖွေတွေ့ရှိမှုအသစ်သည် သင့်ကို စောင့်ကြိုနေပါသည်။
+        </p>
+
+        <button class="action-btn" onclick="goHome()" style="margin-top:25px;">
+            သင်္ချာစကြဝဠာသို့ ပြန်သွားရန်
+        </button>
+
+    </div>
+
+    <div class="section-navigation">
+        <button class="back-btn" onclick="openPage('videofiles')">
+            ← Video File
+        </button>
+
+        <button class="next-btn" onclick="goHome()">
+            ပင်မစာမျက်နှာသို့ ပြန်သွားရန် →
+        </button>
+    </div>
+
+</section>
+
+<footer>
+    ✦ သင်္ချာစကြဝဠာ ✦<br><br>
+    လေ့လာပါ • လေ့ကျင့်ပါ • စိန်ခေါ်ပါ • အောင်မြင်ပါ
+</footer>
+
+<script>
+
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 65; i++) {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✦";
+    sparkle.style.left = Math.random() * 100 + "%";
+    sparkle.style.top = Math.random() * 100 + "%";
+    sparkle.style.fontSize = (Math.random() * 12 + 5) + "px";
+    sparkle.style.animationDelay = Math.random() * 4 + "s";
+    sparkle.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    particles.appendChild(sparkle);
+}
+
+function openPage(id) {
+    document.getElementById("home").style.display = "none";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("home").style.display = "flex";
+
+    window.scrollTo(0, 0);
+}
+
+const lessons = {
+
+    fractions: {
+        title: "၀၁။ အချိုးနှင့်အချိုးတူ",
+        text: `
+        <p>အချိုးတစ်ခုကိုဖော်ပြရာတွင် အရေအတွက်များ နှိုင်းယှဉ်ခြင်းကို အရှင်းဆုံးပုံစံဖြင့် ဖော်ပြနိုင်ကြောင်းကို ဆဌမတန်းတွင် လေ့လာခဲ့ပြီးဖြစ်သည်။ ယခုအချိုးနှင့်အချိုးတူများအကြောင်းကို ဆက်လက်လေ့လာကြမည်။ အချိုးနှစ်ခုတူညီခြင်းကို <b>အချိုးတူ</b>ဟုခေါ်သည်။ အကယ်၍ a/b = c/d ဖြစ်လျှင် a:b::c:d ဟုရေးနိုင်ပြီး a,b,c,d တို့ကို <b>အချိုးတူကျသည်</b> ဟုဆိုသည်။</p>
+
+        <h3>ယောက်ျားလေး ၄ ယောက်၊ မိန်းကလေး ၆ ယောက်ရှိလျှင်</h3>
+        <ul>
+            <li>အချိုး = ၄ : ၆</li>
+            <li><b>၂ : ၃</b></li>
+        </ul>
+
+        <div class="formula">၂ : ၃ = ၄ : ၆ = ၆ : ၉</div>
+
+        <h3>ပန်းသီး ၃ လုံး၊ လိမ္မော်သီး ၅ လုံးရှိလျှင်</h3>
+        <p>အချိုး = ၃ : ၅</p>
+
+        <div class="example">
+            ၃ : ၅ <br>
+            = ၆ : ၁၀ <br>
+            = <b>၉ : ၁၅</b>
+        </div>
+
+        <img class="lesson-image"
+             src="../pictures and videos/photo_2026-11-20_15-39-23.jpg"
+             alt="အချိုးနှင့် အချိုးတူ သင်ခန်းစာပုံ">
+
+        <h3>အနီရောင်ဘောလုံး ၈ လုံး၊ အပြာရောင်ဘောလုံး ၄ လုံးရှိလျှင်</h3>
+        <p>အချိုး = ၈ : ၄ <br> = ၂ : ၁</p>
+
+        <div class="example">
+            ၄ : ၇ <br>
+            = ၈ : ၁၄ <br>
+            = <b>၁၂ : ၂၁</b>
+        </div>
+
+        <h3>အရေးကြီးသော စည်းမျဉ်း</h3>
+        <p>အချိုး ဆိုသည်မှာ ပမာဏနှစ်ခုကို တစ်ခုနှင့်တစ်ခု နှိုင်းယှဉ်ဖော်ပြခြင်းဖြစ်သည်။</p>
+        `
+    },
+
+    percentages: {
+        title: "၀၂။ တိုက်ရိုက်အချိုးတူ",
+        text: `
+        <p>တိုက်ရိုက်အချိုးတူဆိုသည်မှာ တန်ဖိုးတစ်ခုတိုးလာသောအခါ အခြားတန်ဖိုးတစ်ခုလည်း <b>အချိုးတူတိုးလာပြီး</b>၊ တန်ဖိုးတစ်ခုလျော့လာသောအခါ အခြားတန်ဖိုးတစ်ခုလည်း <b>အချိုးတူလျော့လာခြင်း</b> ကိုဆိုလိုပါသည်။</p>
+
+        <div class="formula">ခဲတံ ၁ ချောင်း = ၅၀ ကျပ်၊ ခဲတံ ၂ ချောင်း = ၁၀၀ ကျပ်</div>
+
+        <h3>ပစ္စည်းအရေအတွက်နှင့် ဈေးနှုန်း</h3>
+        <div class="example">
+            ပန်းသီး ၁ လုံး = ၅၀၀ ကျပ်<br>
+            ပန်းသီး ၂ လုံး = ၁,၀၀၀ ကျပ်
+        </div>
+
+        <h3>အချိန်နှင့် ခရီးအကွာအဝေး</h3>
+        <p>သွားလာနှုန်းတူလျှင် အချိန်ကြာလာသည်နှင့်အမျှ ခရီးအကွာအဝေးလည်း အချိုးတူ တိုးလာသည်။</p>
+
+        <div class="example">
+            အလုပ်သမား ၂ ယောက် = ၁၀ ခု<br>
+            <b>အလုပ်သမား ၄ ယောက် = ၂၀ ခု</b>
+        </div>
+
+        <img class="lesson-image"
+             src="../pictures and videos/photo_2026-11-20_16-18-09.jpg"
+             alt="တိုက်ရိုက်အချိုးတူ သင်ခန်းစာပုံ">
+
+        <h3>မှတ်သားရန်</h3>
+        <p>တစ်ခုတိုးလာလျှင် အခြားတစ်ခုလည်း အချိုးတူတိုးလာခြင်းကို တိုက်ရိုက်အချိုးတူဟု ခေါ်သည်။</p>
+        `
+    },
+
+    geometry: {
+        title: "၀၃။ မြေပုံနှင့် အခြားပုံစံများကို အချိုးဖြင့် ဖော်ပြတွက်ချက်ခြင်း",
+        text: `
+        <p>မြေပုံရေးဆွဲရာတွင်လည်းကောင်း၊ အိမ်၊ ကားနှင့် လေယာဉ်ပျံစသည်တို့၏ ပုံစံငယ်များရေးဆွဲရာတွင်လည်းကောင်း တိုက်ရိုက်အချိုးတူနည်းကို အသုံးပြုနိုင်သည်။ မြေပုံပေါ်ရှိအကွာအဝေးများနှင့် မြေပြင်ပေါ်ရှိသက်ဆိုင်ရာ ပကိတအကွာအဝေးတို့၏အချိုးသည် အမြဲတူညီကြသည်။ ထို့အတူ အိမ်၊ ကား၊ လေယာဉ်ပျံတို့၏ ပုံစံအတိုင်းအတာများသည် ပကတိ အိမ်၊ ကား၊ လေယာဉ်ပျံတို့၏ ပုံစံအတိုင်းအတာများနှင့် တိုက်ရိုက်အချိုးတူသည်။</p>
+
+        <h3>🗺️ မြေပုံအချိုး</h3>
+        <ul>
+            <li>မြေပုံပေါ်တွင် 1 cm = အမှန်တကယ် 1 km → 5 cm = 5 km</li>
+            <li>မြေပုံ 1 cm = အမှန် 2 km → 4 cm = 8 km</li>
+            <li>မြေပုံ 1 cm = အမှန် 5 km → 3 cm = 15 km</li>
+            <li>မြေပုံ 1 cm = အမှန် 10 km → 6 cm = 60 km</li>
+        </ul>
+
+        <h3>📐 ပုံကြမ်းအချိုး</h3>
+        <div class="formula">
+            အမှန် 10 m → ပုံကြမ်း 5 cm<br><br>
+            အမှန် 20 m → ပုံကြမ်း 10 cm<br><br>
+            အမှန် 40 m → ပုံကြမ်း 20 cm
+        </div>
+
+        <h3>🏠 အဆောက်အအုံပုံစံအချိုး</h3>
+        <p>အိမ်အမှန်အရှည် 20 m၊ ပုံစံတွင် 10 cm ဖြစ်လျှင် → အချိုး = 10 cm : 20 m = 1 : 200</p>
+
+        <div class="example">
+            အမှန် 50 m → ပုံစံ 25 cm → <br>
+            = <b>1 : 200</b>
+        </div>
+
+        <h3>အရွယ်အစားလျှော့ချထားသော ပုံစံ</h3>
+        <ul>
+            <li>အမှန် 100 cm → ပုံစံ 10 cm → 1 : 10</li>
+            <li>အမှန် 200 cm → ပုံစံ 20 cm → 1 : 10</li>
+            <li>အမှန် 300 cm → ပုံစံ 30 cm → 1 : 10</li>
+            <li>အမှန် 500 cm → ပုံစံ 50 cm → 1 : 10</li>
+        </ul>
+
+        <img class="lesson-image"
+             src="../pictures and videos/photo_2026-11-20_19-24-59.jpg"
+             alt="မြေပုံနှင့် ပုံစံအချိုး သင်ခန်းစာပုံ">
+        `
+    },
+
+    algebra: {
+        title: "၀၄။ ပြောင်းပြန်အချိုးတူ",
+        text: `
+        <p>ပြောင်းပြန်အချိုးတူ ဆိုသည်မှာ တန်ဖိုးတစ်ခုတိုးလာသောအခါ အခြားတန်ဖိုးတစ်ခု <b>အချိုးတူလျော့လာပြီး</b>၊ တန်ဖိုးတစ်ခုလျော့လာသောအခါ အခြားတန်ဖိုးတစ်ခု <b>အချိုးတူတိုးလာခြင်း</b>ကို ဆိုလိုပါသည်။</p>
+
+        <h3>အလုပ်သမားအရေအတွက်နှင့် အလုပ်ပြီးချိန်</h3>
+        <p>အလုပ်သမားများလာလျှင် အလုပ်ပြီးရန် အချိန်နည်းလာသည်။</p>
+
+        <div class="formula">အလုပ်သမား ၃ ယောက် → ၈ ရက်</div>
+
+        <h3>လူအရေအတွက်နှင့် အလုပ်လုပ်ချိန်</h3>
+        <div class="example">
+            လူများလာလျှင် အလုပ်ပြီးရန် အချိန်နည်းလာသည်<br><br>
+            လူ ၂ ယောက် → ၁၀ နာရီ
+        </div>
+
+        <h3>အမြန်နှုန်းနှင့် ခရီးသွားချိန်</h3>
+        <div class="example">
+            အမြန်နှုန်းမြင့်လာလျှင် ခရီးသွားရန် အချိန်နည်းလာသည်<br><br>
+            ၄၀ km/h → ၃ နာရီ
+        </div>
+
+        <img class="lesson-image"
+             src="../pictures and videos/photo_2026-11-20_19-42-24.jpg"
+             alt="ပြောင်းပြန်အချိုးတူ သင်ခန်းစာပုံ">
+
+        <h3>အရေးကြီးသော စည်းမျဉ်း</h3>
+        <p>တစ်ဖက်က တိုးလာလျှင် အခြားတစ်ဖက်က လျော့လာပြီး၊ တစ်ဖက်က လျော့လာလျှင် အခြားတစ်ဖက်က တိုးလာသည်။</p>
+        `
+    },
+
+    percentage: {
+        title: "၀၅။ ရာခိုင်နှုန်း (Percentage)",
+        text: `
+        <p>ရာခိုင်နှုန်းဆိုသည်မှာ အရေအတွက်တစ်ခုကို ၁၀၀ ပုံတစ်ပုံအဖြစ် ဖော်ပြသော နည်းလမ်းဖြစ်သည်။ ရာခိုင်နှုန်းကို % သင်္ကေတဖြင့် ဖော်ပြသည်။ ဈေးလျှော့ခြင်း၊ စာမေးပွဲအမှတ်တွက်ခြင်းနှင့် နေ့စဉ်ဘဝတွင် တွက်ချက်မှုများအတွက် အသုံးပြုသည်။</p>
+
+        <h3>၁။ ရာခိုင်နှုန်း၏ အဓိပ္ပာယ်</h3>
+        <div class="formula">
+            ၁၀၀% = အားလုံး<br>
+            ၅၀% = တစ်ဝက်<br>
+            ၂၅% = လေးပုံတစ်ပုံ<br>
+            ၁၀% = ဆယ်ပုံတစ်ပုံ
+        </div>
+
+        <h3>၂။ ရာခိုင်နှုန်းတွက်ချက်ရန် ပုံသေနည်း</h3>
+        <div class="formula">
+            ရာခိုင်နှုန်း = (အစိတ်အပိုင်း ÷ စုစုပေါင်း) × ၁၀၀
+        </div>
+
+        <div class="example">
+            ဥပမာ - ကျောင်းသား ၅၀ ဦးအနက် ၄၀ ဦး အောင်မြင်လျှင်<br><br>
+            = (၄၀ ÷ ၅၀) × ၁၀၀<br>
+            = ၀.၈ × ၁၀၀<br>
+            = <b>၈၀%</b>
+        </div>
+
+        <h3>၃။ ကိန်းတစ်ခု၏ ရာခိုင်နှုန်းကို ရှာခြင်း</h3>
+        <div class="formula">
+            ကိန်းတစ်ခု၏ ရာခိုင်နှုန်း = (ကိန်း × ရာခိုင်နှုန်း) ÷ ၁၀၀
+        </div>
+
+        <div class="example">
+            ၂၀၀ ၏ ၁၅% ကို ရှာပါ။<br><br>
+            = (၂၀၀ × ၁၅) ÷ ၁၀၀<br>
+            = ၃၀၀၀ ÷ ၁၀၀<br>
+            = <b>၃၀</b>
+        </div>
+
+        <h3>၄။ ရာခိုင်နှုန်းကို အပိုင်းကိန်းအဖြစ် ပြောင်းခြင်း</h3>
+        <div class="example">
+            ၂၅% = ၂၅/၁၀၀ = ၁/၄<br>
+            ၅၀% = ၅၀/၁၀၀ = ၁/၂<br>
+            ၇၅% = ၇၅/၁၀၀ = ၃/၄
+        </div>
+
+        <h3>၅။ ရာခိုင်နှုန်းကို ဒဿမကိန်းအဖြစ် ပြောင်းခြင်း</h3>
+        <div class="example">
+            ၂၅% = ၀.၂၅<br>
+            ၅၀% = ၀.၅<br>
+            ၇၅% = ၀.၇၅<br>
+            ၁၀% = ၀.၁
+        </div>
+
+        <h3>၆။ လက်တွေ့ဘဝတွင် ရာခိုင်နှုန်းအသုံးပြုပုံ</h3>
+        <p>ဆိုင်များတွင် လျှော့ဈေးတွက်ချက်ခြင်း၊ စာမေးပွဲရမှတ်များ တွက်ချက်ခြင်းနှင့် အရောင်းအဝယ်လုပ်ငန်းများတွင် ရာခိုင်နှုန်းကို အသုံးပြုကြသည်။</p>
+
+        <div class="example">
+            ပစ္စည်းတစ်ခု၏ မူလဈေးနှုန်းမှာ ၁၀,၀၀၀ ကျပ်ဖြစ်ပြီး ၂၀% လျှော့ဈေးရရှိပါက -<br><br>
+            လျှော့ဈေး = (၁၀,၀၀၀ × ၂၀) ÷ ၁၀၀<br>
+            = ၂,၀၀၀ ကျပ်<br><br>
+            နောက်ဆုံးပေးချေရမည့်ငွေ = ၁၀,၀၀၀ − ၂,၀၀၀<br>
+            = <b>၈,၀၀၀ ကျပ်</b>
+        </div>
+
+        <img class="lesson-image"
+             src="../pictures and videos/photo_2026-11-20_19-58-15.jpg"
+             alt="ရာခိုင်နှုန်းသင်ခန်းစာ">
+
+        <h3>မှတ်သားရန်</h3>
+        <p>ရာခိုင်နှုန်းကို တွက်ချက်ရာတွင် စုစုပေါင်းပမာဏကို အရင်သိရှိရန် လိုအပ်သည်။ ရာခိုင်နှုန်းသည် ၁၀၀ ပုံတစ်ပုံအပေါ် အခြေခံထားသည်။</p>
+        `
+    }
+
+};
+
+const lessonKeys = Object.keys(lessons);
+
+let currentLesson = null;
+let completedLessons = new Set();
+
+function showLesson(key) {
+    currentLesson = key;
+
+    document.getElementById("lessonTitle").innerText = lessons[key].title;
+    document.getElementById("lessonText").innerHTML = lessons[key].text;
+    document.getElementById("lessonDetail").style.display = "block";
+
+    document.getElementById("lessonDetail").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function completeLesson() {
+    if (!currentLesson) return;
+
+    completedLessons.add(currentLesson);
+    updateAchievements();
+
+    alert("ဂုဏ်ယူပါတယ်။ သင်ခန်းစာပြီးဆုံးပါပြီ။");
+}
+
+function nextLesson() {
+    if (!currentLesson) {
+        showLesson("fractions");
+        return;
+    }
+
+    const index = lessonKeys.indexOf(currentLesson);
+
+    if (index < lessonKeys.length - 1) {
+        showLesson(lessonKeys[index + 1]);
+    } else {
+        openPage("extra");
+    }
+}
+
+const extras = {
+
+    tricks: {
+        title: "⚡ စိတ်တွက်ချက်မှု အမြန်နည်းလမ်းများ",
+        text: `
+        <h3>၁။ ၅ ဖြင့် မြှောက်ခြင်း</h3>
+        <p>ကိန်းတစ်ခုကို ၁၀ ဖြင့် အရင်မြှောက်ပြီး ရလာသောအဖြေကို ၂ ဖြင့် စားပါ။</p>
+        <div class="formula">ကိန်း × ၅ = (ကိန်း × ၁၀) ÷ ၂</div>
+        <div class="example">၃၆ × ၅<br>= ၃၆၀ ÷ ၂<br>= <b>၁၈၀</b></div>
+
+        <h3>၂။ ၁၁ ဖြင့် မြှောက်ခြင်း</h3>
+        <p>ဂဏန်းနှစ်လုံးပါသော ကိန်းတစ်ခု၏ ဂဏန်းနှစ်လုံးကို ပေါင်းပြီး ရလာသောပေါင်းလဒ်ကို အလယ်တွင် ထည့်ပါ။ ပေါင်းလဒ်သည် ၁၀ ထက်ငယ်ရမည်။</p>
+        <div class="example">၂၃ × ၁၁<br>၂ + ၃ = ၅<br>၂ နှင့် ၃ ကြားတွင် ၅ ထည့်ပါ။ <b>၂၅၃</b></div>
+
+        <h3>၃။ နောက်ဆုံးဂဏန်း ၅ ဖြင့်ဆုံးသော ကိန်း၏ နှစ်ထပ်ကိန်း</h3>
+        <p>၅ မတိုင်မီရှိသော ဂဏန်းကို နောက်ထပ်တစ်ဆင့်ကြီးသော ကိန်းဖြင့် မြှောက်ပြီး နောက်ဆုံးတွင် ၂၅ ကို ထည့်ပါ။</p>
+        <div class="example">၃၅²<br>၃ × ၄ = ၁၂<br>၁၂ နောက်တွင် ၂၅ ထည့်ပါ။ <b>၁၂၂၅</b></div>
+        `
+    },
+
+    real: {
+        title: "🌍 လက်တွေ့ဘဝတွင် သင်္ချာအသုံးပြုပုံ",
+        text: `
+        <h3>၁။ ဈေးဝယ်ခြင်းနှင့် လျှော့ဈေး</h3>
+        <p>လျှော့ဈေးနှင့် နောက်ဆုံးပေးချေရမည့် ဈေးနှုန်းကို တွက်ချက်ရာတွင် ရာခိုင်နှုန်းကို အသုံးပြုသည်။</p>
+        <div class="example">
+            အင်္ကျီတစ်ထည်၏ တန်ဖိုးမှာ ၂၀,၀၀၀ ကျပ်ဖြစ်ပြီး ၁၀% လျှော့ဈေးရရှိပါက –<br>
+            လျှော့ဈေး = ၂၀,၀၀၀ × ၁၀ ÷ ၁၀၀ = ၂,၀၀၀ ကျပ်<br>
+            နောက်ဆုံးဈေးနှုန်း = ၂၀,၀၀၀ − ၂,၀၀၀ = <b>၁၈,၀၀၀ ကျပ်</b>
+        </div>
+
+        <h3>၂။ ဟင်းချက်ခြင်းနှင့် တိုင်းတာခြင်း</h3>
+        <p>ဟင်းချက်ရာတွင် လိုအပ်သော ပါဝင်ပစ္စည်းပမာဏကို တိုးခြင်း၊ လျှော့ခြင်းတို့အတွက် အပိုင်းကိန်းများကို အသုံးပြုသည်။</p>
+        <div class="example">
+            ဟင်းချက်ရန် သကြား ½ ခွက် လိုအပ်သည်။ နှစ်ဆချက်မည်ဆိုပါက –<br>
+            ½ × ၂ = <b>၁ ခွက်</b>
+        </div>
+
+        <h3>၃။ ခရီးသွားခြင်းနှင့် အချိန်</h3>
+        <div class="formula">အကွာအဝေး = အမြန်နှုန်း × အချိန်</div>
+        <div class="example">
+            ဘတ်စ်ကားတစ်စီးသည် တစ်နာရီလျှင် ၄၀ ကီလိုမီတာနှုန်းဖြင့် ၂ နာရီ မောင်းနှင်ပါက –<br>
+            အကွာအဝေး = ၄၀ × ၂ = <b>၈၀ ကီလိုမီတာ</b>
+        </div>
+        `
+    },
+
+    advanced: {
+        title: "🔥 အဆင့်မြင့်သင်္ချာ",
+        text: `
+        <h3>၁။ နှစ်ထပ်ကိန်းရင်း</h3>
+        <p>နှစ်ထပ်ကိန်းရင်းဆိုသည်မှာ မိမိကိုယ်တိုင်နှင့် မြှောက်လိုက်သောအခါ မူလကိန်းကို ရရှိစေသော ကိန်းဖြစ်သည်။</p>
+        <div class="example">√144 = <b>12</b> ဖြစ်သည်။ အကြောင်းမှာ 12 × 12 = 144 ဖြစ်သောကြောင့်ဖြစ်သည်။</div>
+
+        <h3>၂။ တွက်ချက်မှုအစီအစဉ်</h3>
+        <div class="formula">ကွင်းစကွင်းပိတ် → ထပ်ညွှန်း → မြှောက်ခြင်း / စားခြင်း → ပေါင်းခြင်း / နုတ်ခြင်း</div>
+        <div class="example">
+            5 + 3 × 4<br>
+            = 5 + 12<br>
+            = <b>17</b>
+        </div>
+
+        <h3>၃။ ညီမျှခြင်းဖြေရှင်းခြင်း</h3>
+        <div class="example">
+            2x + 4 = 16<br>
+            2x = 16 − 4<br>
+            2x = 12<br>
+            x = <b>6</b>
+        </div>
+        `
+    },
+
+    formulas: {
+        title: "📏 အရေးကြီးသော သင်္ချာပုံသေနည်းများ",
+        text: `
+        <h3>၁။ ကိန်းဂဏန်းနှင့် ရာခိုင်နှုန်းပုံသေနည်းများ</h3>
+        <div class="formula">ပျမ်းမျှ = တန်ဖိုးများ၏ ပေါင်းလဒ် ÷ တန်ဖိုးအရေအတွက်</div>
+        <div class="formula">ရာခိုင်နှုန်း = (အစိတ်အပိုင်း ÷ စုစုပေါင်း) × 100</div>
+        <div class="formula">အမြန်နှုန်း = အကွာအဝေး ÷ အချိန်</div>
+
+        <h3>၂။ ဂျီဩမေတြီပုံသေနည်းများ</h3>
+        <div class="formula">စတုဂံဧရိယာ = အလျား × အနံ</div>
+        <div class="formula">စတုရန်းဧရိယာ = ဘက် × ဘက် = ဘက်²</div>
+        <div class="formula">တြိဂံဧရိယာ = ½ × အခြေ × အမြင့်</div>
+        <div class="formula">စက်ဝိုင်းဧရိယာ = π × အချင်းဝက်²</div>
+
+        <h3>၃။ အက္ခရာသင်္ချာ</h3>
+        <div class="formula">a + b = b + a</div>
+        <p>ဤသည်မှာ ပေါင်းခြင်း၏ အပြန်အလှန်ပြောင်းလဲနိုင်သော ဂုဏ်သတ္တိဖြစ်သည်။</p>
+        `
+    }
+
+};
+
+function showExtra(key) {
+    document.getElementById("extraTitle").innerText = extras[key].title;
+    document.getElementById("extraText").innerHTML = extras[key].text;
+    document.getElementById("extraDetail").style.display = "block";
+
+    document.getElementById("extraDetail").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+const exerciseSets = {
+
+    /* PART 1 — BASIC RATIO */
+    main: [
+        { q: "၁။ ၆ : ၁၂ ကို အရိုးရှင်းဆုံး အချိုးပုံစံဖြင့် ဖော်ပြပါ။", a: "1:2" },
+        { q: "၂။ ၁၅ : ၂၅ ကို အရိုးရှင်းဆုံး အချိုးပုံစံဖြင့် ဖော်ပြပါ။", a: "3:5" },
+        { q: "၃။ ပန်းသီး ၈ လုံးနှင့် လိမ္မော်သီး ၁၂ လုံး၏ အချိုးကို ရှာပါ။ (ပန်းသီး : လိမ္မော်သီး)", a: "2:3" },
+        { q: "၄။ ယောက်ျားလေး ၁၀ ယောက်နှင့် မိန်းကလေး ၁၅ ယောက်၏ အချိုးကို အရိုးရှင်းဆုံး ဖော်ပြပါ။", a: "2:3" },
+        { q: "၅။ ၂၀ : ၃၅ ကို အရိုးရှင်းဆုံး အချိုးပုံစံဖြင့် ဖော်ပြပါ။", a: "4:7" },
+        { q: "၆။ ၂ : ၃ = ၈ : ? ဖြစ်လျှင် ကွက်လပ်တွင် မည်သည့်ကိန်း ထည့်ရမည်နည်း။", a: "12" },
+        { q: "၇။ ၄ : ၅ = ၁၂ : ? ဖြစ်လျှင် ကွက်လပ်တွင် မည်သည့်ကိန်း ထည့်ရမည်နည်း။", a: "15" },
+        { q: "၈။ ၃ : ၇ = ? : ၂၁ ဖြစ်လျှင် ကွက်လပ်တွင် မည်သည့်ကိန်း ထည့်ရမည်နည်း။", a: "9" },
+        { q: "၉။ ၅ : ၆ = ၂၀ : ? ဖြစ်လျှင် ကွက်လပ်တွင် မည်သည့်ကိန်း ထည့်ရမည်နည်း။", a: "24" },
+        { q: "၁၀။ ၇ : ၉ = ? : ၂၇ ဖြစ်လျှင် ကွက်လပ်တွင် မည်သည့်ကိန်း ထည့်ရမည်နည်း။", a: "21" }
+    ],
+
+    /* PART 2 — WORD PROBLEMS AND CHALLENGE */
+    extra: [
+        { q: "၁။ ယောက်ျားလေး ၁၂ ယောက်၊ မိန်းကလေး ၁၈ ယောက်ရှိသည်။ ယောက်ျားလေး : မိန်းကလေး အချိုးကို အရိုးရှင်းဆုံးဖော်ပြပါ။", a: "2:3" },
+        { q: "၂။ အနီရောင်ဘောလုံး ၁၅ လုံး၊ အပြာရောင်ဘောလုံး ၁၀ လုံးရှိသည်။ အနီ : အပြာ အချိုးကို အရိုးရှင်းဆုံးဖော်ပြပါ။", a: "3:2" },
+        { q: "၃။ သကြား ၂ ခွက်နှင့် ဂျုံမှုန့် ၅ ခွက်ကို အသုံးပြုသည်။ သကြား : ဂျုံမှုန့် အချိုးမှာ မည်မျှနည်း။", a: "2:5" },
+        { q: "၄။ ကြောင် : ခွေး အချိုးသည် ၃ : ၄ ဖြစ်သည်။ ကြောင် ၁၂ ကောင်ရှိလျှင် ခွေးမည်မျှရှိမည်နည်း။", a: "16" },
+        { q: "၅။ ကျောင်းသား ၁၂၀ ဦးတွင် ယောက်ျားလေး : မိန်းကလေး အချိုးသည် ၂ : ၃ ဖြစ်သည်။ ယောက်ျားလေး မည်မျှရှိသနည်း။", a: "48" },
+        { q: "၆။ သကြားလုံး ၆၀ လုံးကို A နှင့် B အား ၂ : ၃ အချိုးဖြင့် ခွဲဝေပါ။ A ရရှိမည့် သကြားလုံးအရေအတွက်ကို ရှာပါ။", a: "24" },
+        { q: "၇။ အနီရောင်ဘောပင် : အပြာရောင်ဘောပင် အချိုးသည် ၄ : ၇ ဖြစ်ပြီး စုစုပေါင်း ၃၃ ချောင်းရှိသည်။ အနီရောင်ဘောပင် မည်မျှရှိသနည်း။", a: "12" },
+        { q: "၈။ ဖခင်၏အသက် : သား၏အသက် အချိုးသည် ၅ : ၂ ဖြစ်သည်။ သား၏အသက် ၁၂ နှစ်ဖြစ်လျှင် ဖခင်၏အသက် မည်မျှနည်း။", a: "30" },
+        { q: "၉။ ကိန်းနှစ်ခု၏ အချိုးသည် ၃ : ၅ ဖြစ်ပြီး ပေါင်းလဒ် ၆၄ ဖြစ်သည်။ ပထမကိန်းကို ရှာပါ။", a: "24" },
+        { q: "၁၀။ ယောက်ျားလေး : မိန်းကလေး အချိုးသည် ၇ : ၈ ဖြစ်ပြီး ကျောင်းသားစုစုပေါင်း ၂၄၀ ဦးရှိသည်။ ယောက်ျားလေး မည်မျှရှိသနည်း။", a: "112" }
+    ]
+
+};
+
+let exerciseMode = "main";
+let exerciseIndex = 0;
+let exerciseScore = 0;
+let exerciseAnswered = false;
+let mainExerciseCompleted = false;
+let extraExerciseCompleted = false;
+
+function switchExercise(mode) {
+    exerciseMode = mode;
+    exerciseIndex = 0;
+    exerciseScore = 0;
+    exerciseAnswered = false;
+
+    document.getElementById("mainTab").classList.toggle("active", mode === "main");
+    document.getElementById("extraTab").classList.toggle("active", mode === "extra");
+
+    document.getElementById("exerciseResult").style.display = "none";
+    document.getElementById("exerciseQuestion").style.display = "block";
+    document.getElementById("exerciseAnswer").style.display = "inline-block";
+    document.getElementById("exerciseFeedback").style.display = "block";
+
+    loadExercise();
+}
+
+function loadExercise() {
+    const list = exerciseSets[exerciseMode];
+
+    exerciseAnswered = false;
+
+    document.getElementById("exerciseType").innerText =
+        exerciseMode === "main" ? "Part 1 — အခြေခံအချိုးမေးခွန်းများ" : "Part 2 — စာသားပုစ္ဆာနှင့် စိန်ခေါ်မှုများ";
+
+    document.getElementById("exerciseCount").innerText =
+        "မေးခွန်း " + (exerciseIndex + 1) + " / " + list.length;
+
+    document.getElementById("exerciseProgress").style.width =
+        (exerciseIndex / list.length * 100) + "%";
+
+    document.getElementById("exerciseQuestion").innerText = list[exerciseIndex].q;
+    document.getElementById("exerciseAnswer").value = "";
+    document.getElementById("exerciseFeedback").innerText = "";
+
+    document.getElementById("checkExerciseBtn").style.display = "inline-block";
+    document.getElementById("nextExerciseBtn").style.display = "none";
+}
+
+function checkExercise() {
+    if (exerciseAnswered) return;
+
+    const input = document.getElementById("exerciseAnswer");
+    const feedback = document.getElementById("exerciseFeedback");
+
+    if (input.value.trim() === "") {
+        feedback.innerText = "ကျေးဇူးပြု၍ အဖြေတစ်ခု ရိုက်ထည့်ပါ။";
+        feedback.style.color = "orange";
+        return;
+    }
+
+    exerciseAnswered = true;
+
+    const correctAnswer = exerciseSets[exerciseMode][exerciseIndex].a;
+
+    const normalizeAnswer = value => {
+        const myDigits = "၀၁၂၃၄၅၆၇၈၉";
+        const enDigits = "0123456789";
+        return String(value)
+            .trim()
+            .replace(/[၀-၉]/g, digit => enDigits[myDigits.indexOf(digit)])
+            .replace(/\s+/g, "")
+            .replace(/：/g, ":")
+            .toLowerCase();
+    };
+
+    if (normalizeAnswer(input.value) === normalizeAnswer(correctAnswer)) {
+        exerciseScore++;
+        feedback.innerText = "✓ အဖြေမှန်ပါသည်။ အလွန်တော်ပါတယ်။";
+        feedback.style.color = "#5dffad";
+    } else {
+        feedback.innerText = "✗ အဖြေမှားနေပါသည်။ အဖြေမှန်မှာ " + correctAnswer + " ဖြစ်သည်။";
+        feedback.style.color = "#ff7777";
+    }
+
+    document.getElementById("checkExerciseBtn").style.display = "none";
+
+    document.getElementById("exerciseProgress").style.width =
+        ((exerciseIndex + 1) / exerciseSets[exerciseMode].length * 100) + "%";
+
+    document.getElementById("nextExerciseBtn").style.display = "inline-block";
+
+    document.getElementById("nextExerciseBtn").innerText =
+        exerciseIndex === exerciseSets[exerciseMode].length - 1
+            ? "ရလဒ်ကြည့်ရန် →"
+            : "နောက်မေးခွန်း →";
+}
+
+function nextExercise() {
+    if (!exerciseAnswered) return;
+
+    if (exerciseIndex < exerciseSets[exerciseMode].length - 1) {
+        exerciseIndex++;
+        loadExercise();
+    } else {
+        finishExercises();
+    }
+}
+
+function finishExercises() {
+    if (exerciseMode === "main") {
+        mainExerciseCompleted = true;
+    } else {
+        extraExerciseCompleted = true;
+    }
+
+    document.getElementById("exerciseCount").innerText = "မေးခွန်း ၁၀ / ၁၀ ပြီးဆုံးပါပြီ";
+
+    document.getElementById("exerciseQuestion").style.display = "none";
+    document.getElementById("exerciseAnswer").style.display = "none";
+    document.getElementById("exerciseFeedback").style.display = "none";
+    document.getElementById("checkExerciseBtn").style.display = "none";
+    document.getElementById("nextExerciseBtn").style.display = "none";
+
+    const percent = exerciseScore * 10;
+
+    document.getElementById("exerciseResult").style.display = "block";
+
+    document.getElementById("exerciseResultText").innerHTML =
+        "မှန်ကန်စွာ ဖြေဆိုနိုင်သော မေးခွန်းအရေအတွက်မှာ <b>၁၀ ခုတွင် " + exerciseScore + " ခု</b> ဖြစ်သည်။<br>" +
+        "သင်ရရှိသော ရမှတ်မှာ <b>" + percent + "%</b> ဖြစ်သည်။<br><br>" +
+        (percent >= 80 ? "အလွန်ကောင်းပါတယ်။ ဂုဏ်ယူပါတယ်။" :
+        percent >= 50 ? "ကြိုးစားမှုကောင်းပါတယ်။ ဆက်လက်လေ့ကျင့်ပါ။" :
+        "ဆက်လက်လေ့လာပြီး ထပ်မံကြိုးစားကြည့်ပါ။");
+
+    updateAchievements();
+}
+
+function restartExercises() {
+    exerciseIndex = 0;
+    exerciseScore = 0;
+
+    if (exerciseMode === "main") {
+        mainExerciseCompleted = false;
+    } else {
+        extraExerciseCompleted = false;
+    }
+
+    document.getElementById("exerciseResult").style.display = "none";
+    document.getElementById("exerciseQuestion").style.display = "block";
+    document.getElementById("exerciseAnswer").style.display = "inline-block";
+    document.getElementById("exerciseFeedback").style.display = "block";
+
+    loadExercise();
+    updateAchievements();
+}
+
+loadExercise();
+
+/* QUIZ */
+
+const questions = [
+    { q: "၁။ ၈ : ၁၂ ကို အရိုးရှင်းဆုံး အချိုးဖြင့် ဖော်ပြပါ။", a: ["၂ : ၃", "၃ : ၂", "၄ : ၅", "၁ : ၃"], c: 0 },
+    { q: "၂။ ၅ : ၆ = ၂၀ : ? ဖြစ်လျှင် ကွက်လပ်တွင် မည်သည့်ကိန်း ထည့်ရမည်နည်း။", a: ["၁၈", "၂၂", "၂၄", "၂၆"], c: 2 },
+    { q: "၃။ ယောက်ျားလေး ၁၀ ယောက်နှင့် မိန်းကလေး ၁၅ ယောက်ရှိလျှင် ယောက်ျားလေး : မိန်းကလေး အချိုးမှာ မည်မျှနည်း။", a: ["၃ : ၂", "၂ : ၃", "၁ : ၂", "၂ : ၅"], c: 1 },
+    { q: "၄။ ၂ : ၃ အချိုးတူသော အချိုးမှာ မည်သည့်အရာဖြစ်သနည်း။", a: ["၄ : ၅", "၆ : ၈", "၈ : ၁၂", "၁၀ : ၁၂"], c: 2 },
+    { q: "၅။ ၆၀ ကို ၂ : ၃ အချိုးဖြင့် ခွဲလျှင် ပထမအပိုင်းမှာ မည်မျှနည်း။", a: ["၂၀", "၂၄", "၃၀", "၃၆"], c: 1 },
+    { q: "၆။ ၂၀၀ ၏ ၂၅% သည် မည်မျှနည်း။", a: ["၂၅", "၄၀", "၅၀", "၇၅"], c: 2 },
+    { q: "၇။ ၄၀ သည် ၂၀၀ ၏ ရာခိုင်နှုန်း မည်မျှဖြစ်သနည်း။", a: ["၁၀%", "၂၀%", "၂၅%", "၄၀%"], c: 1 },
+    { q: "၈။ ၃/၄ ကို ရာခိုင်နှုန်းဖြင့် ဖော်ပြပါ။", a: ["၂၅%", "၅၀%", "၇၅%", "၈၀%"], c: 2 },
+    { q: "၉။ ၅၀၀ ကျပ်၏ ၁၀% သည် မည်မျှနည်း။", a: ["၅၀ ကျပ်", "၁၀၀ ကျပ်", "၁၅၀ ကျပ်", "၂၀၀ ကျပ်"], c: 0 },
+    { q: "၁၀။ ပစ္စည်းတစ်ခု၏ မူလဈေးနှုန်း ၁၀,၀၀၀ ကျပ်ဖြစ်ပြီး ၂၀% လျှော့ဈေးရလျှင် လျှော့ဈေးငွေ မည်မျှနည်း။", a: ["၅၀၀ ကျပ်", "၁,၀၀၀ ကျပ်", "၂,၀၀၀ ကျပ်", "၈,၀၀၀ ကျပ်"], c: 2 }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizCompleted = false;
+
+function loadQuiz() {
+    quizAnswered = false;
+
+    document.getElementById("quizNumber").innerText =
+        "မေးခွန်း " + (quizIndex + 1) + " / ၁၀";
+
+    document.getElementById("quizProgress").style.width =
+        (quizIndex / 10 * 100) + "%";
+
+    document.getElementById("quizQuestion").innerText = questions[quizIndex].q;
+
+    const box = document.getElementById("quizAnswers");
+    box.innerHTML = "";
+
+    questions[quizIndex].a.forEach((answer, index) => {
+        const button = document.createElement("button");
+
+        button.innerText = String.fromCharCode(65 + index) + ". " + answer;
+        button.onclick = () => checkQuiz(index);
+
+        box.appendChild(button);
+    });
+
+    document.getElementById("quizFeedback").innerText = "";
+    document.getElementById("nextQuizBtn").style.display = "none";
+}
+
+function checkQuiz(index) {
+    if (quizAnswered) return;
+
+    quizAnswered = true;
+
+    const question = questions[quizIndex];
+    const buttons = document.querySelectorAll("#quizAnswers button");
+
+    if (index === question.c) {
+        quizScore++;
+
+        document.getElementById("quizFeedback").innerText = "✓ အဖြေမှန်ပါသည်။";
+        document.getElementById("quizFeedback").style.color = "#5dffad";
+    } else {
+        document.getElementById("quizFeedback").innerText =
+            "✗ အဖြေမှားနေပါသည်။ အဖြေမှန်မှာ " + question.a[question.c] + " ဖြစ်သည်။";
+
+        document.getElementById("quizFeedback").style.color = "#ff7777";
+    }
+
+    buttons.forEach((button, i) => {
+        button.disabled = true;
+
+        if (i === question.c) {
+            button.style.borderColor = "#55ffaa";
+            button.style.background = "#14563e";
+        } else if (i === index) {
+            button.style.borderColor = "#ff7777";
+        }
+    });
+
+    document.getElementById("quizProgress").style.width =
+        ((quizIndex + 1) / 10 * 100) + "%";
+
+    document.getElementById("nextQuizBtn").style.display = "inline-block";
+
+    document.getElementById("nextQuizBtn").innerText =
+        quizIndex === 9 ? "ဉာဏ်စမ်းရလဒ်ကြည့်ရန် →" : "နောက်မေးခွန်း →";
+}
+
+function nextQuiz() {
+    if (!quizAnswered) return;
+
+    if (quizIndex < 9) {
+        quizIndex++;
+        loadQuiz();
+    } else {
+        finishQuiz();
+    }
+}
+
+function finishQuiz() {
+    quizCompleted = true;
+
+    document.getElementById("quizQuestion").style.display = "none";
+    document.getElementById("quizAnswers").style.display = "none";
+    document.getElementById("quizFeedback").style.display = "none";
+    document.getElementById("nextQuizBtn").style.display = "none";
+
+    document.getElementById("quizResult").style.display = "block";
+
+    const percentage = quizScore * 10;
+
+    document.getElementById("quizResultText").innerHTML =
+        "သင်ရရှိသောအမှတ်မှာ <b>၁၀ မှတ်တွင် " + quizScore + " မှတ်</b> ဖြစ်သည်။<br>" +
+        "သင်၏ရလဒ်မှာ <b>" + percentage + "%</b> ဖြစ်သည်။<br><br>" +
+        (percentage === 100 ? "🏆 အမှတ်ပြည့်ရရှိပါတယ်။ သင်သည် သင်္ချာပညာရှင်တစ်ဦး ဖြစ်ပါပြီ။" :
+        percentage >= 80 ? "🌟 အလွန်ကောင်းမွန်ပါတယ်။ သင်္ချာစွမ်းရည် အထူးကောင်းမွန်ပါသည်။" :
+        percentage >= 50 ? "👍 ကြိုးစားမှုကောင်းပါတယ်။ ဆက်လက်တိုးတက်အောင် လေ့ကျင့်ပါ။" :
+        "📚 ဆက်လက်လေ့ကျင့်ပါ။ သင် ပိုမိုတော်လာနိုင်ပါတယ်။");
+
+    updateAchievements();
+}
+
+function restartQuiz() {
+    quizIndex = 0;
+    quizScore = 0;
+    quizCompleted = false;
+
+    document.getElementById("quizResult").style.display = "none";
+    document.getElementById("quizQuestion").style.display = "block";
+    document.getElementById("quizAnswers").style.display = "grid";
+    document.getElementById("quizFeedback").style.display = "block";
+
+    loadQuiz();
+    updateAchievements();
+}
+
+loadQuiz();
+
+function updateAchievements() {
+    const lessonCount = completedLessons.size;
+
+    const unlocked = [
+        lessonCount >= 1,
+        mainExerciseCompleted,
+        quizCompleted && quizScore >= 8,
+        lessonCount === 5,
+        quizCompleted && quizScore === 10,
+        lessonCount === 5 && mainExerciseCompleted && quizCompleted,
+        extraExerciseCompleted
+    ];
+
+    unlocked.forEach((value, index) => {
+        const badge = document.getElementById("badge" + (index + 1));
+
+        badge.classList.toggle("locked", !value);
+        badge.classList.toggle("unlocked", value);
+    });
+
+    const progress = Math.round(
+        (lessonCount / 5) * 40 +
+        (mainExerciseCompleted ? 25 : 0) +
+        (quizCompleted ? 25 : 0) +
+        (extraExerciseCompleted ? 10 : 0)
+    );
+
+    document.getElementById("progressBar").style.width = progress + "%";
+    document.getElementById("progressText").innerText = progress + "%";
+
+    document.getElementById("stats").innerText =
+        "သင်ခန်းစာများ: " + lessonCount + "/5 | အဓိကလေ့ကျင့်ခန်း: " +
+        (mainExerciseCompleted ? "ပြီးဆုံး" : "မပြီးသေး") +
+        " | အပိုလေ့ကျင့်ခန်း: " +
+        (extraExerciseCompleted ? "ပြီးဆုံး" : "မပြီးသေး") +
+        " | ဉာဏ်စမ်း: " + (quizCompleted ? "ပြီးဆုံး" : "မပြီးသေး");
+}
+
+updateAchievements();
+
+</script>
+
+</body>
+</html>

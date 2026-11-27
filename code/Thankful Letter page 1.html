@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You Letter</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #080d1c;
+    color: white;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 20% 30%, #162d63, transparent 45%),
+        radial-gradient(circle at 80% 70%, #32145c, transparent 45%),
+        #080d1c;
+}
+
+.particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: #70cfff;
+    border-radius: 50%;
+    opacity: .6;
+    animation: float 7s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.p1 { top: 15%; left: 15%; }
+.p2 { top: 65%; left: 80%; animation-delay: 2s; }
+.p3 { top: 40%; left: 50%; animation-delay: 1s; }
+.p4 { top: 85%; left: 25%; animation-delay: 3s; }
+.p5 { top: 15%; left: 75%; animation-delay: 2.5s; }
+.p6 { top: 75%; left: 45%; animation-delay: 1.5s; }
+.p7 { top: 35%; left: 90%; animation-delay: 2s; }
+.p8 { top: 90%; left: 65%; animation-delay: 1s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-40px); }
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    color: #78d6ff;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.year {
+    color: #ffd76a;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 20px 80px;
+}
+
+.small-title {
+    color: #78d6ff;
+    letter-spacing: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    animation: rise 1s ease both;
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    font-weight: 900;
+    line-height: 1.15;
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #72d5ff,
+        #a98bff
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rise 1.3s ease both;
+}
+
+.description {
+    max-width: 750px;
+    margin: 20px auto;
+    color: #aab6d2;
+    font-size: 17px;
+    line-height: 1.8;
+    animation: rise 1.6s ease both;
+}
+
+.line {
+    width: 100px;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #55caff, #9273ff);
+    margin: 25px auto;
+    box-shadow: 0 0 15px #65caff;
+}
+
+.letter-container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 3px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        #55caff,
+        #9273ff,
+        #55caff
+    );
+    box-shadow: 0 0 35px rgba(90,170,255,.16);
+    animation: rise 1.8s ease both;
+}
+
+.letter {
+    background: rgba(10,17,39,.96);
+    border-radius: 20px;
+    padding: 45px 55px;
+    text-align: left;
+}
+
+.letter-heading {
+    text-align: center;
+    color: #78d6ff;
+    font-size: 25px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.letter p {
+    color: #c5cde0;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.letter .greeting {
+    color: #a98bff;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.highlight {
+    color: #78d6ff;
+    font-weight: bold;
+}
+
+.signature {
+    margin-top: 35px;
+    text-align: right;
+}
+
+.signature h3 {
+    color: #78d6ff;
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+.signature p {
+    color: #8d9bb9;
+    font-size: 14px;
+}
+
+.thankyou {
+    margin-top: 40px;
+    text-align: center;
+    animation: rise 2s ease both;
+}
+
+.thankyou h2 {
+    font-size: clamp(30px, 5vw, 50px);
+    background: linear-gradient(90deg,#72d5ff,#a98bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.thankyou p {
+    color: #8d9bb9;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.enter-button {
+    padding: 15px 35px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 40px;
+    background: linear-gradient(90deg, #55caff, #9273ff);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(90,170,255,.3);
+    transition: .4s;
+}
+
+.enter-button:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 0 40px rgba(90,170,255,.65);
+}
+
+.back-button {
+    padding: 15px 35px;
+    border: 1px solid rgba(105,202,255,.4);
+    border-radius: 40px;
+    background: rgba(255,255,255,.04);
+    color: #9bdfff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.back-button:hover {
+    background: rgba(80,170,255,.15);
+    transform: translateY(-5px);
+}
+
+.bottom-text {
+    text-align: center;
+    color: #64718c;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 25px 10px;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 20px 6%;
+    }
+
+    .logo {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .year {
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 35px 15px 50px;
+    }
+
+    .small-title {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .letter {
+        padding: 30px 22px;
+    }
+
+    .letter-heading {
+        font-size: 20px;
+    }
+
+    .letter p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .enter-button,
+    .back-button {
+        padding: 13px 22px;
+        font-size: 12px;
+    }
+
+    .bottom-text {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+<div class="particle p4"></div>
+<div class="particle p5"></div>
+<div class="particle p6"></div>
+<div class="particle p7"></div>
+<div class="particle p8"></div>
+
+<nav>
+    <div class="logo">MY DIGITAL WORLD</div>
+    <div class="year">NDA 2026</div>
+</nav>
+
+<section class="hero">
+
+    <div class="small-title">
+        ကျေးဇူးတင်ကြောင်း ဖော်ပြသည့် သဝဏ်လွှာ
+    </div>
+
+    <h1>
+        Thankful Letter<br>
+
+      
+    </h1>
+
+    <p class="description">
+        အောင်မြင်မှုတိုင်းသည် အခြားသူများ၏ ပံ့ပိုးကူညီမှု၊ လမ်းညွှန်မှုနှင့် အားပေးမှုတို့ကြောင့် ဖြစ်လာရခြင်း ဖြစ်ပါသည်။
+        ဤစာလေးသည် ကျွန်ုပ်၏ ခရီးလမ်းတွင် ပါဝင်ခဲ့ကြသူ အားလုံးအပေါ် ကျွန်ုပ်၏ ရိုးသားသော ကျေးဇူးတင်စကားကို ဖော်ပြရန်အတွက် နည်းလမ်းငယ်လေးတစ်ခုသာ ဖြစ်ပါသည်။
+    </p>
+
+    <div class="line"></div>
+
+    <div class="letter-container">
+
+        <div class="letter">
+
+            <h2 class="letter-heading">
+                ✦ ကျေးဇူးတင်လွှာ ✦
+            </h2>
+
+            <p class="greeting">
+                လေးစားအပ်ပါသော ဆရာ၊ ဆရာမများ၊ မိဘများ၊ အကဲဖြတ်ဒိုင်များ၊ ကွန်ပျူတာပညာရှင်များ၊ ကျွမ်းကျင်ဆရာ၊ ဆရာမများနှင့်တကွ အားလုံးခင်ဗျာ,
+            </p>
+
+            <p>
+               ဤပရောဂျက်ကို အောင်မြင်စွာ ပြီးမြောက်နိုင်ရန်အတွက် အစစအရာရာမှ <span class="highlight">ကူညီပံ့ပိုးပေးခဲ့ကြသူအားလုံး</span>ကို အထူးပင် ကျေးဇူးတင်ရှိပါကြောင်း ပြောကြားလိုပါသည်။
+               ဤပရောဂျက်ကို လုပ်ဆောင်ခဲ့ရခြင်းသည် ကျွန်တော့်အတွက် အဓိပ္ပာယ်ရှိပြီး <span class="highlight">တန်ဖိုးရှိသော အတွေ့အကြုံတစ်ခု</span> ဖြစ်ခဲ့ပါသည်။ ရရှိခဲ့သော အကူအညီ၊ လမ်းညွှန်မှုနှင့် အားပေးမှုများအတွက် အထူးကျေးဇူးတင်ရှိပါသည်ခင်ဗျာ။
+            </p>
+
+            <p>
+                ပထမဦးစွာ ကျွန်တော့်အား <span class="highlight">အသိပညာများ မျှဝေပေးခြင်း၊ လမ်းညွှန်ပေးခြင်းနှင့် အသစ်အဆန်းများ</span>ကို နားလည်သဘောပေါက်အောင် ကူညီပေးခဲ့ကြသော<span class="highlight">ဆရာ၊ ဆရာမများ</span>အား အထူးပင် ကျေးဇူးတင်ရှိပါသည်။
+                ဆရာ၊ ဆရာမများ၏ စိတ်ရှည်မှု၊ အားပေးမှုနှင့် အကြံဉာဏ်များသည် ဤပရောဂျက်ကို အောင်မြင်စွာ ပြီးမြောက်နိုင်ရန် <span class="highlight">အရေးကြီးသော အခန်းကဏ္ဍ</span>မှ ပါဝင်ခဲ့ပါသည်။
+            </p>
+
+            <p>
+                ထိုအပြင် အမြဲတမ်း အားပေးကူညီပေးပြီး နားလည်ပေးခဲ့ကြသော <span class="highlight">မိဘများနှင့် မိသားစုဝင်များ</span>ကိုလည်း အထူးပင် ကျေးဇူးတင်ရှိပါသည်။
+                သူတို၏ အားပေးမှုများက ကျွန်တော့်အား ဆက်လက်လေ့လာရန်၊ မိမိကိုယ်ကို တိုးတက်အောင် ကြိုးစားရန်နှင့် <span class="highlight">အကောင်းဆုံးဖြစ်အောင် လုပ်ဆောင်ရန် ခွန်အား</span>ဖြစ်စေခဲ့ပါသည်။
+            </p>
+
+            <p>
+                ထိုအပြင် ကျွန်တော့်၏ ပရောဂျက်ကို အချိန်ပေး၍ စစ်ဆေးအကဲဖြတ်ပေးခဲ့ကြသော <span class="highlight">အကဲဖြတ်ဒိုင်များ၊ ကွန်ပျူတာပညာရှင်များနှင့် ကျွမ်းကျင်ဆရာ၊ ဆရာမများ</span>ကိုလည်း အထူးပင် ကျေးဇူးတင်ရှိပါသည်။
+                သူတို၏ <span class="highlight">အသိပညာ၊ အတွေ့အကြုံ၊ တန်ဖိုးရှိသော အကြံပြုချက်များနှင့် သုံးသပ်ချက်များ<span>သည် ကျွန်တော့်၏ ပရောဂျက်ကို <span class="highlight">ပိုမိုကောင်းမွန်အောင် ပြင်ဆင်နိုင်ရန်နှင့် အသစ်များကို ပိုမိုလေ့လာနိုင်ရန်</span> 
+                အထောက်အကူပြုခဲ့ပါသည်။
+            </p>
+
+            <p>
+                နောက်ဆုံးအနေဖြင့် <span class="highlight">အကြံဉာဏ်ပေးခြင်း၊ ကူညီပေးခြင်း၊ အားပေးခြင်း</span> သိုမဟုတ် ကျွန်တော့်ကို ယုံကြည်ပေးခြင်းဖြင့် <span class="highlight">ဤခရီးစဉ်တွင် ပါဝင်ပေးခဲ့ကြသူအားလုံး</span>ကိုလည်း အထူးပင် ကျေးဇူးတင်ရှိပါသည်။
+                <span class="highlight">လူတိုင်း၏ အနည်းငယ်စီသော ပံ့ပိုးမှုများ</span>သည် ဤပရောဂျက်အတွက် <span class="highlight">အရေးပါသော အကျိုးသက်ရောက်မှုများ</span> ဖြစ်စေခဲ့ပါသည်။
+            </p>
+
+            <p>
+                ဤပရောဂျက်မှ ကျွန်တော် သိရှိနားလည်ခဲ့ရသည်မှာ <span class="highlight">အောင်မြင်မှု</span>ဆိုသည်မှာ နောက်ဆုံးရလဒ်တစ်ခုတည်းသာ မဟုတ်ဘဲ <span class="highlight">လေ့လာသင်ယူမှု၊
+                တီထွင်ဖန်တီးနိုင်မှု၊ ပူးပေါင်းဆောင်ရွက်မှု၊ ကြိုးစားအားထုတ်မှု</span>နှင့် မိမိတို၏ <span class="highlight">လမ်းခရီးတစ်လျှောက် ကူညီပံ့ပိုးပေးသူများ</span>လည်း ပါဝင်ကြောင်း ဖြစ်ပါသည်။
+            </p>
+
+            <p>
+                နောက်တစ်ကြိမ် ထပ်မံ၍ ဤ<span class="highlight">အမှတ်တရကောင်းမွန်သော အတွေ့အကြုံတွင် ပါဝင်ပေးခဲ့ကြသူအားလုံး</span>ကို အထူးပင် ကျေးဇူးတင်ရှိပါသည်။
+                လူတိုင်း၏ <span class="highlight">ကြင်နာမှု၊ လမ်းညွှန်မှုနှင့် အားပေးပံ့ပိုးမှုများ</span>ကို အမြဲတမ်း တန်ဖိုးထားမှတ်သားနေမည် ဖြစ်ပါသည်။
+            </p>
+
+            <div class="signature">
+                <p>လေးစားသောအားဖြင့်,</p>
+                <h3>မောင်ဧခန့်မော်</h3>
+                <p>Project Creator | NDA 2026</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="thankyou">
+
+        <h2>အားလုံးကို ကျေးဇူးတင်ရှိပါသည်။</h2>
+
+        <p>
+            လူကြီးမင်းများ၏ အားပေးထောက်ပံ့မှုသည် ဤခရီးစဉ်ကို ထူးခြားစေခဲ့ပါသည်။
+        </p>
+
+    </div>
+    
+    <a href="Main Project 1.html">
+        <div class="buttons">
+
+        <button class="back-button"
+        onclick="history.back()">
+            ← GO BACK
+        </button>
+    </a>
+
+    <a href="NDA(Profile and About) 1.html">
+        <button class="enter-button"
+        onclick="window.location.href='index.html'">
+            BACK TO HOME →
+        </button>
+    </a>
+
+    </div>
+
+</section>
+
+<div class="bottom-text">
+    © 2026 MY PROJECT SHOWCASE | MADE WITH GRATITUDE
+</div>
+
+</body>
+</html>
